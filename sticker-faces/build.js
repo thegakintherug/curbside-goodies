@@ -91,7 +91,8 @@ const GROUPS = {
 const sprite = fs.readFileSync(path.join(OUT, 'faces-sprite.svg'), 'utf8');
 const section = g => `<h2>${g}</h2><div class="grid">` + GROUPS[g].map(n =>
   `<figure><svg class="big" viewBox="0 0 100 100"><use href="#face-${n}"/></svg>` +
-  `<figcaption><b>${title(n)}</b><code>.face-${n}</code><span class="sizes"><i class="face face-sm face-${n}"></i><i class="face face-md face-${n}"></i><i class="face face-lg face-sticker face-${n}"></i></span></figcaption></figure>`).join('') + `</div>`;
+  `<figcaption><b>${title(n)}</b><code>.face-${n}</code><span class="sizes"><i class="face face-sm face-${n}"></i><i class="face face-md face-${n}"></i><i class="face face-lg face-sticker face-${n}"></i></span>` +
+  `<span class="acts"><a href="svg/face-${n}.svg" download="face-${n}.svg">SVG</a><button type="button" data-copy="face face-${n}">Copy class</button></span></figcaption></figure>`).join('') + `</div>`;
 
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,8 +111,19 @@ figure{margin:0;background:#fff;border:1px solid #dedad0;border-radius:16px;padd
 figure:hover .big{transform:rotate(-6deg) scale(1.06)}
 figcaption{display:grid;gap:4px;justify-items:center;margin-top:6px}
 .sizes{display:flex;align-items:center;gap:8px;margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 22px}
+nav span{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+a{color:#1b1b1b}
+.btn,.acts a,.acts button{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #1b1b1b;background:#fff;color:#1b1b1b;font:600 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1b1b1b;color:#fff}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts a,.acts button{min-height:30px;padding:0 10px;font-size:12px;border-width:1px}
+.btn:hover,.acts a:hover,.acts button:hover{background:#1b1b1b;color:#fff}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #dedad0;color:#6b6b6b;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14px;overflow:auto;font:13px Consolas,monospace}
 </style></head><body>${sprite}<div class="wrap">
+<nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/sticker-faces">GitHub</a><a class="btn dark" href="sticker-faces.zip" download>Download all (.zip)</a></span></nav>
 <h1>Sticker faces</h1><p class="sub">${names.length} flat, colorful smiley stickers, one per mood.</p>
 <img class="hero" src="hero.svg" alt="A sheet of scattered sticker faces in many sizes">
 <pre>&lt;link rel="stylesheet" href="faces.css"&gt;
@@ -120,7 +132,10 @@ pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14p
 &lt;img src="svg/face-happy.svg" alt="Happy" width="48"&gt;                   &lt;!-- single file --&gt;</pre>
 <p>Inline text: I am <i class="face face-happy"></i> happy, a bit <i class="face face-sleepy"></i> sleepy, never <i class="face face-furious"></i> furious.</p>
 ${Object.keys(GROUPS).map(section).join('\n')}
-</div></body></html>
+<footer><a href="../">← Back to curbside-goodies</a><span>Free to use, <a href="https://github.com/thegakintherug/curbside-goodies/blob/main/LICENSE">CC0</a>. No credit needed.</span></footer>
+</div>
+<script>{document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent=b.dataset.copy}setTimeout(()=>b.textContent='Copy class',1400)})}</script>
+</body></html>
 `);
 
 // --- hero.svg: a sticker sheet of randomly scattered faces, various sizes, close but never overlapping ---
@@ -158,5 +173,29 @@ ${body}
 </svg>\n`;
 }
 fs.writeFileSync(path.join(OUT, 'hero.svg'), buildHero());
+
+// --- sticker-faces.zip: everything someone needs to use the set (store-only zip, fixed date so builds are stable) ---
+function zip(files) {
+  const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = buf => { let c = 0xFFFFFFFF; for (const x of buf) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const T = 0, D = ((2026 - 1980) << 9) | (1 << 5) | 1; // 2026-01-01 00:00
+  const local = [], central = []; let off = 0;
+  for (const [name, data] of files) {
+    const nm = Buffer.from(name), c = crc(data), h = Buffer.alloc(30), ch = Buffer.alloc(46);
+    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(T, 10); h.writeUInt16LE(D, 12);
+    h.writeUInt32LE(c, 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(data.length, 22); h.writeUInt16LE(nm.length, 26);
+    ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6); ch.writeUInt16LE(T, 12); ch.writeUInt16LE(D, 14);
+    ch.writeUInt32LE(c, 16); ch.writeUInt32LE(data.length, 20); ch.writeUInt32LE(data.length, 24); ch.writeUInt16LE(nm.length, 28); ch.writeUInt32LE(off, 42);
+    local.push(h, nm, data); central.push(ch, nm); off += 30 + nm.length + data.length;
+  }
+  const cd = Buffer.concat(central), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(off, 16);
+  return Buffer.concat([...local, cd, end]);
+}
+const zipList = ['README.md', 'faces.css', 'faces-sprite.svg', 'hero.svg', ...names.map(n => `svg/face-${n}.svg`)];
+fs.writeFileSync(path.join(OUT, 'sticker-faces.zip'), zip([
+  ...zipList.map(f => ['sticker-faces/' + f, fs.readFileSync(path.join(OUT, f))]),
+  ['sticker-faces/LICENSE', fs.readFileSync(path.join(OUT, '..', 'LICENSE'))],
+]));
 
 console.log(`built ${names.length} faces`);

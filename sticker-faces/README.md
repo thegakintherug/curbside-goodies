@@ -4,7 +4,7 @@
 
 ![A sheet of scattered sticker faces in many sizes](hero.svg)
 
-See the [full catalog](https://thegakintherug.github.io/curbside-goodies/sticker-faces/).
+See the [full catalog](https://thegakintherug.github.io/curbside-goodies/sticker-faces/) or [download everything](https://thegakintherug.github.io/curbside-goodies/sticker-faces/sticker-faces.zip) (.zip).
 
 ## Faces
 
