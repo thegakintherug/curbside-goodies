@@ -1,4 +1,4 @@
-// Frankford Sign glyph table.
+// M4 Segment glyph table.
 //
 // Each glyph is the 3 x 5 sign module, written as 5 rows of 3 cell codes ("/" between rows).
 // A code says which slices of that cell are lit (see slices.js for the cuts):

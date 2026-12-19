@@ -3,8 +3,8 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { GLYPHS } = require('./glyphs');
 const D = __dirname;
 const fail = m => { console.error('FAIL', m); process.exitCode = 1; };
-const ttf = fs.readFileSync(path.join(D, 'fonts', 'FrankfordSign-Regular.ttf'));
-const woff = fs.readFileSync(path.join(D, 'fonts', 'FrankfordSign-Regular.woff'));
+const ttf = fs.readFileSync(path.join(D, 'fonts', 'M4Segment-Regular.ttf'));
+const woff = fs.readFileSync(path.join(D, 'fonts', 'M4Segment-Regular.woff'));
 const sum32 = b => { let s = 0; const p = Buffer.concat([b, Buffer.alloc((4 - b.length % 4) % 4)]); for (let i = 0; i < p.length; i += 4) s = (s + p.readUInt32BE(i)) >>> 0; return s; };
 
 // table directory + checksums

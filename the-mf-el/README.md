@@ -1,12 +1,14 @@
-# frankford-sign
+# The MF El
 
-> **Work in progress, incomplete.** Some characters are confirmed against real signs; the rest are best guesses and may change. The [live catalog](https://thegakintherug.github.io/curbside-goodies/frankford-sign/#sure) marks which is which.
+> **Work in progress, incomplete.** Some characters are confirmed against real signs; the rest are best guesses and may change. The [live catalog](https://thegakintherug.github.io/curbside-goodies/the-mf-el/#sure) marks which is which.
 
-A font after the yellow segment signs inside Market-Frankford Line cars. Every character lights slices of one 3×5 cell module, with the dark slices showing through if you want them.
+**M4 Segment** is a font after the yellow segment signs inside Market-Frankford Line cars. Every character lights slices of one 3×5 cell module, with the dark slices showing through if you want them.
 
-![A dark sign panel reading ALL STOPS-FRANKFORD and NEXT: 13TH ST in yellow segment letters](hero.svg)
+![A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters](hero.svg)
 
-Try it in the [live catalog](https://thegakintherug.github.io/curbside-goodies/frankford-sign/) or [download the font](https://thegakintherug.github.io/curbside-goodies/frankford-sign/frankford-sign.zip) (.zip: TTF, WOFF, CSS).
+The real sign is 18 characters wide, so it spells Frankford without the second O.
+
+Try it in the [live catalog](https://thegakintherug.github.io/curbside-goodies/the-mf-el/) or [download the font](https://thegakintherug.github.io/curbside-goodies/the-mf-el/m4-segment.zip) (.zip: TTF, WOFF, CSS).
 
 ## Characters
 
@@ -14,19 +16,19 @@ A–Z (lowercase types the same capitals), 0–9, and `- . , : ; ' " ! ? / \ ( )
 
 ## Use
 
-**Install:** open `fonts/FrankfordSign-Regular.ttf` and install it. It shows up as *Frankford Sign*.
+**Install:** open `fonts/M4Segment-Regular.ttf` and install it. It shows up as *M4 Segment*.
 
 **On a page:**
 
 ```html
-<link rel="stylesheet" href="frankford-sign.css">
-<p class="frankford">NEXT: 13TH ST</p>
+<link rel="stylesheet" href="m4-segment.css">
+<p class="m4-segment">NEXT: 13TH ST</p>
 ```
 
 **As a lit sign**, with the dark slices behind the letters. The font is monospaced, so one `█` per character lines up exactly:
 
 ```html
-<span class="frankford-sign">
+<span class="m4-sign">
   <span class="unlit" aria-hidden="true">█████████████</span>
   <span class="lit">NEXT: 13TH ST</span>
 </span>
@@ -45,6 +47,6 @@ node build.js
 node verify.js
 ```
 
-`build.js` writes `fonts/`, `frankford-sign.css`, `hero.svg`, `index.html` and the zip. `verify.js` reads the font back and checks its tables, checksums, character map and outlines.
+`build.js` writes `fonts/`, `m4-segment.css`, `hero.svg`, `index.html` and the zip. `verify.js` reads the font back and checks its tables, checksums, character map and outlines.
 
 Not affiliated with SEPTA.

@@ -1,0 +1,15 @@
+/* M4 Segment: a font after the yellow segment signs on the Market-Frankford Line. CC0. */
+@font-face {
+  font-family: "M4 Segment";
+  src: url("fonts/M4Segment-Regular.woff") format("woff"), url("fonts/M4Segment-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+.m4-segment { font-family: "M4 Segment", ui-monospace, monospace; }
+
+/* A lit sign: put the text in .lit, and the same number of █ in .unlit to show the dark slices behind it. */
+.m4-sign {
+  display: inline-grid; font-family: "M4 Segment", ui-monospace, monospace; line-height: 1;
+  background: #1b1e17; color: #f2d21b; padding: .3em .45em .1em; border-radius: .18em; white-space: pre;
+}
+.m4-sign > * { grid-area: 1 / 1; }
+.m4-sign .unlit { color: #2c3127; }
