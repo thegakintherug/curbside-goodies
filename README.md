@@ -1,15 +1,9 @@
 # curbside-goodies
 
-Free stuff left out on the stoop. Take what you like.
+Free stuff left out on the stoop. Take what you like. [CC0](LICENSE): no credit needed.
 
-A grab bag of assets — icons, illustrations, and other bits — free to use for anything, no credit needed.
+## [sticker-faces](sticker-faces/)
 
-## Collections
+[![Sticker faces: a sheet of scattered smiley stickers](sticker-faces/hero.svg)](https://thegakintherug.github.io/curbside-goodies/sticker-faces/)
 
-| Collection | What it is |
-|---|---|
-| [sticker-faces](sticker-faces/) | 27 flat, colorful smiley-face stickers as SVGs, a sprite, and CSS classes. [Catalog](https://thegakintherug.github.io/curbside-goodies/sticker-faces/) |
-
-## License
-
-[CC0 1.0](LICENSE) — public domain. Use, change, and share without asking or crediting.
+27 mood stickers as SVGs, a sprite, and CSS classes. [Catalog](https://thegakintherug.github.io/curbside-goodies/sticker-faces/) · [Files](sticker-faces/)
