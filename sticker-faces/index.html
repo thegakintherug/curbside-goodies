@@ -7,7 +7,8 @@
 body{margin:0;background:#f4f2ec;color:#1b1b1b;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
 h1{margin:0 0 4px;font-size:30px} h2{margin:36px 0 12px;font-size:20px}
-.sub{color:#6b6b6b;margin:0} code{font:12px Consolas,monospace;background:#ece8de;padding:1px 5px;border-radius:5px}
+.sub{color:#6b6b6b;margin:0}
+.hero{display:block;width:100%;height:auto;margin:18px 0 8px;border-radius:16px;border:1px solid #dedad0} code{font:12px Consolas,monospace;background:#ece8de;padding:1px 5px;border-radius:5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 figure{margin:0;background:#fff;border:1px solid #dedad0;border-radius:16px;padding:14px 10px;text-align:center}
 .big{width:96px;height:96px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15));transition:transform .12s}
@@ -45,7 +46,8 @@ pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14p
 <symbol id="face-scared" viewBox="0 0 100 100"><title>Scared</title><circle cx="50" cy="50" r="48" fill="#d9d4ff"/><path d="M26 30 L42 24 M74 30 L58 24" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="43" r="8.5" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="35" cy="44" r="2.2" fill="#111"/><circle cx="65" cy="43" r="8.5" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="65" cy="44" r="2.2" fill="#111"/><path d="M34 63 H66 Q71 63 71 69.5 Q71 76 66 76 H34 Q29 76 29 69.5 Q29 63 34 63 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M29.5 69.5 H70.5 M40 63 V76 M50 63 V76 M60 63 V76" stroke="#111" stroke-width="2.5"/><path d="M15 44 Q12 50 15 56 M85 44 Q88 50 85 56" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></symbol>
 </svg>
 <div class="wrap">
-<h1>Sticker faces</h1><p class="sub">27 faces in the style of Highlights magazine stickers.</p>
+<h1>Sticker faces</h1><p class="sub">27 flat, colorful smiley stickers, one per mood.</p>
+<img class="hero" src="hero.svg" alt="A sheet of scattered sticker faces in many sizes">
 <pre>&lt;link rel="stylesheet" href="faces.css"&gt;
 &lt;i class="face face-happy" role="img" aria-label="Happy"&gt;&lt;/i&gt;          &lt;!-- 1em, sizes: face-sm/md/lg/xl --&gt;
 &lt;svg width="48" height="48"&gt;&lt;use href="faces-sprite.svg#face-happy"/&gt;&lt;/svg&gt;  &lt;!-- sprite --&gt;

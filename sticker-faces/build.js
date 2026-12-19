@@ -1,5 +1,4 @@
-// Builds the sticker face set: svg/*.svg, faces-sprite.svg, faces.css, index.html
-// Style origin: Highlights magazine stickers. First 11 faces are the core set.
+// Builds the sticker face set: svg/*.svg, faces-sprite.svg, faces.css, hero.svg, index.html
 const fs = require('fs');
 const path = require('path');
 const OUT = __dirname;
@@ -24,17 +23,17 @@ const blush = (op = 0.75) => `<ellipse cx="26" cy="58" rx="7" ry="4.5" fill="#ff
 // name: [group, color, art]
 const FACES = {
   // --- core 11 ---
-  happy: ['original', '#35b84b', eye(36,40)+eye(64,40)+`<path d="M27 57 Q50 84 73 57" ${S}/>`],
-  neutral: ['original', '#cfcbc2', eye(36,42)+eye(64,42)+`<path d="M34 67 H66" ${S}/>`],
-  angry: ['original', '#ee3b2b', `<path d="M22 28 L44 40 M78 28 L56 40" ${S}/>`+eye(37,47,4)+eye(63,47,4)+`<path d="M30 74 Q50 56 70 74 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M40 66 V73 M50 64 V73 M60 66 V73" stroke="#111" stroke-width="3"/>`],
-  frustrated: ['original', '#ff8a1f', `<path d="M25 33 L44 38 M75 33 L56 38" ${S}/>`+eye(37,46,4)+eye(63,46,4)+`<path d="M29 69 L37 62 L45 69 L53 62 L61 69 L69 62" ${S}/>`],
-  insulted: ['original', '#b678e6', `<path d="M25 31 L44 33 M56 26 L75 32" ${S}/><path d="M27 43 Q36 50 45 43 M55 43 Q64 50 73 43" ${S}/><path d="M44 71 Q53 62 63 70" ${S}/>`],
-  confused: ['original', '#ffd426', `<path d="M55 27 Q64 20 75 27" ${S}/>`+bigEye(35,42,9)+bigEye(65,43,5,2.5)+`<path d="M30 69 Q38 60 46 69 T62 69 T72 66" ${S}/>`],
-  alarmed: ['original', '#ff6fae', `<path d="M25 24 Q35 18 44 24 M56 24 Q65 18 75 24" ${S}/>`+bigEye(35,42,9,3)+bigEye(65,42,9,3)+`<ellipse cx="50" cy="73" rx="8" ry="10" fill="#111"/>`],
-  sad: ['original', '#3f8fe8', `<path d="M25 38 L43 31 M75 38 L57 31" ${S}/>`+eye(36,46,4)+eye(64,46,4)+`<path d="M31 75 Q50 58 69 75" ${S}/><path d="M70 54 Q76 64 70 68 Q64 64 70 54 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>`],
-  anxious: ['original', '#22c3b6', bigEye(35,42,9,2.2)+bigEye(65,42,9,2.2)+`<path d="M30 70 Q36 63 42 70 T54 70 T66 70 T72 68" ${S}/><path d="M82 20 Q89 32 82 36 Q75 32 82 20 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>`],
-  overeager: ['original', '#f04fb5', `<path d="M26 45 Q36 30 46 45 M54 45 Q64 30 74 45" ${S}/><path d="M26 56 Q50 92 74 56 Z" fill="#111" stroke="#111" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="75" rx="10" ry="6" fill="#ff9db0"/>`],
-  overconfident: ['original', '#9a8cff', `<path d="M22 36 H78" ${S}/><path d="M24 36 H46 V44 Q46 52 35 52 Q24 52 24 44 Z M54 36 H76 V44 Q76 52 65 52 Q54 52 54 44 Z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M36 68 Q54 78 70 61" ${S}/>`],
+  happy: ['core', '#35b84b', eye(36,40)+eye(64,40)+`<path d="M27 57 Q50 84 73 57" ${S}/>`],
+  neutral: ['core', '#cfcbc2', eye(36,42)+eye(64,42)+`<path d="M34 67 H66" ${S}/>`],
+  angry: ['core', '#ee3b2b', `<path d="M22 28 L44 40 M78 28 L56 40" ${S}/>`+eye(37,47,4)+eye(63,47,4)+`<path d="M30 74 Q50 56 70 74 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M40 66 V73 M50 64 V73 M60 66 V73" stroke="#111" stroke-width="3"/>`],
+  frustrated: ['core', '#ff8a1f', `<path d="M25 33 L44 38 M75 33 L56 38" ${S}/>`+eye(37,46,4)+eye(63,46,4)+`<path d="M29 69 L37 62 L45 69 L53 62 L61 69 L69 62" ${S}/>`],
+  insulted: ['core', '#b678e6', `<path d="M25 31 L44 33 M56 26 L75 32" ${S}/><path d="M27 43 Q36 50 45 43 M55 43 Q64 50 73 43" ${S}/><path d="M44 71 Q53 62 63 70" ${S}/>`],
+  confused: ['core', '#ffd426', `<path d="M55 27 Q64 20 75 27" ${S}/>`+bigEye(35,42,9)+bigEye(65,43,5,2.5)+`<path d="M30 69 Q38 60 46 69 T62 69 T72 66" ${S}/>`],
+  alarmed: ['core', '#ff6fae', `<path d="M25 24 Q35 18 44 24 M56 24 Q65 18 75 24" ${S}/>`+bigEye(35,42,9,3)+bigEye(65,42,9,3)+`<ellipse cx="50" cy="73" rx="8" ry="10" fill="#111"/>`],
+  sad: ['core', '#3f8fe8', `<path d="M25 38 L43 31 M75 38 L57 31" ${S}/>`+eye(36,46,4)+eye(64,46,4)+`<path d="M31 75 Q50 58 69 75" ${S}/><path d="M70 54 Q76 64 70 68 Q64 64 70 54 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>`],
+  anxious: ['core', '#22c3b6', bigEye(35,42,9,2.2)+bigEye(65,42,9,2.2)+`<path d="M30 70 Q36 63 42 70 T54 70 T66 70 T72 68" ${S}/><path d="M82 20 Q89 32 82 36 Q75 32 82 20 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>`],
+  overeager: ['core', '#f04fb5', `<path d="M26 45 Q36 30 46 45 M54 45 Q64 30 74 45" ${S}/><path d="M26 56 Q50 92 74 56 Z" fill="#111" stroke="#111" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="75" rx="10" ry="6" fill="#ff9db0"/>`],
+  overconfident: ['core', '#9a8cff', `<path d="M22 36 H78" ${S}/><path d="M24 36 H46 V44 Q46 52 35 52 Q24 52 24 44 Z M54 36 H76 V44 Q76 52 65 52 Q54 52 54 44 Z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M36 68 Q54 78 70 61" ${S}/>`],
 
   // --- classic sticker moods ---
   silly: ['classic', '#4cc9f0', `<path d="M28 34 L43 42 L28 49 M72 34 L57 42 L72 49" ${S}/><path d="M44 64 Q43 84 53 84 Q64 84 63 63 Z" fill="#ff7aa2" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M53 67 V77" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><path d="M29 60 Q50 72 71 60" ${S}/>`],
@@ -84,7 +83,7 @@ fs.writeFileSync(path.join(OUT, 'faces.css'),
 .face-sticker { filter:drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
 ` + names.map(n => `.face-${n} { background-image:url("svg/face-${n}.svg"); }`).join('\n') + '\n');
 
-const GROUPS = { original: 'Core moods', classic: 'Classic sticker moods', mild: 'Mild moods', strong: 'Strong moods' };
+const GROUPS = { core: 'Core moods', classic: 'Classic sticker moods', mild: 'Mild moods', strong: 'Strong moods' };
 const sprite = fs.readFileSync(path.join(OUT, 'faces-sprite.svg'), 'utf8');
 const section = g => `<h2>${GROUPS[g]}</h2><div class="grid">` + names.filter(n => FACES[n][0] === g).map(n =>
   `<figure><svg class="big" viewBox="0 0 100 100"><use href="#face-${n}"/></svg>` +
@@ -99,7 +98,8 @@ fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html>
 body{margin:0;background:#f4f2ec;color:#1b1b1b;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
 h1{margin:0 0 4px;font-size:30px} h2{margin:36px 0 12px;font-size:20px}
-.sub{color:#6b6b6b;margin:0} code{font:12px Consolas,monospace;background:#ece8de;padding:1px 5px;border-radius:5px}
+.sub{color:#6b6b6b;margin:0}
+.hero{display:block;width:100%;height:auto;margin:18px 0 8px;border-radius:16px;border:1px solid #dedad0} code{font:12px Consolas,monospace;background:#ece8de;padding:1px 5px;border-radius:5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 figure{margin:0;background:#fff;border:1px solid #dedad0;border-radius:16px;padding:14px 10px;text-align:center}
 .big{width:96px;height:96px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15));transition:transform .12s}
@@ -108,7 +108,8 @@ figcaption{display:grid;gap:4px;justify-items:center;margin-top:6px}
 .sizes{display:flex;align-items:center;gap:8px;margin-top:4px}
 pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14px;overflow:auto;font:13px Consolas,monospace}
 </style></head><body>${sprite}<div class="wrap">
-<h1>Sticker faces</h1><p class="sub">${names.length} faces in the style of Highlights magazine stickers.</p>
+<h1>Sticker faces</h1><p class="sub">${names.length} flat, colorful smiley stickers, one per mood.</p>
+<img class="hero" src="hero.svg" alt="A sheet of scattered sticker faces in many sizes">
 <pre>&lt;link rel="stylesheet" href="faces.css"&gt;
 &lt;i class="face face-happy" role="img" aria-label="Happy"&gt;&lt;/i&gt;          &lt;!-- 1em, sizes: face-sm/md/lg/xl --&gt;
 &lt;svg width="48" height="48"&gt;&lt;use href="faces-sprite.svg#face-happy"/&gt;&lt;/svg&gt;  &lt;!-- sprite --&gt;
@@ -117,5 +118,41 @@ pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14p
 ${Object.keys(GROUPS).map(section).join('\n')}
 </div></body></html>
 `);
+
+// --- hero.svg: a sticker sheet of randomly scattered faces, various sizes, close but never overlapping ---
+function buildHero({ W = 1600, H = 640, seed = 7, gap = 7, margin = 18 } = {}) {
+  let t = seed; const rand = () => { t = (t + 0x6D2B79F5) | 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const placed = [];
+  const fits = (x, y, r) => x - r >= margin && x + r <= W - margin && y - r >= margin && y + r <= H - margin &&
+    placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + r + gap);
+  // largest first, shrinking until the sheet is full
+  for (let r = 118; r >= 20; r *= 0.94) {
+    for (let i = 0; i < 900; i++) {
+      const x = margin + r + rand() * (W - 2 * (margin + r)), y = margin + r + rand() * (H - 2 * (margin + r));
+      if (fits(x, y, r)) { placed.push({ x, y, r }); if (placed.length % 3 === 0) break; }
+    }
+  }
+  // fill the leftover holes
+  for (const r of [64, 54, 46, 39, 33, 28, 24, 21, 19]) for (let i = 0; i < 12000; i++) {
+    const x = margin + r + rand() * (W - 2 * (margin + r)), y = margin + r + rand() * (H - 2 * (margin + r));
+    if (fits(x, y, r)) placed.push({ x, y, r });
+  }
+  // every face shows up; big stickers cycle through a shuffled deck first
+  const deck = () => names.slice().sort(() => rand() - 0.5);
+  let d = deck();
+  const stickers = placed.map(p => { if (!d.length) d = deck(); return { ...p, n: d.pop(), a: Math.round((rand() - 0.5) * 50) }; });
+  const used = new Set(names);
+  const body = stickers.map(s => {
+    const k = (s.r / 54).toFixed(3); // face art is r=48 inside a 54 die-cut border
+    return `<g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.a}) scale(${k})" filter="url(#lift)"><circle r="54" fill="#fff"/><use href="#h-${s.n}" x="-50" y="-50" width="100" height="100"/></g>`;
+  }).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>Sticker faces: a sheet of ${stickers.length} smiley stickers</title>
+<defs><filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".22"/></filter>
+${[...used].map(n => `<symbol id="h-${n}" viewBox="0 0 100 100">${inner(n)}</symbol>`).join('\n')}</defs>
+<rect width="${W}" height="${H}" fill="#f4f2ec"/>
+${body}
+</svg>\n`;
+}
+fs.writeFileSync(path.join(OUT, 'hero.svg'), buildHero());
 
 console.log(`built ${names.length} faces`);

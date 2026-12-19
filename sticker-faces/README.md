@@ -1,8 +1,10 @@
 # sticker-faces
 
-27 flat, colorful smiley faces in the spirit of the mood stickers from old kids' magazines. Each face is a colored circle with bold black features, drawn on a 100×100 grid.
+27 flat, colorful smiley faces, one per mood. Each face is a colored circle with bold black features, drawn on a 100×100 grid.
 
-Open [index.html](index.html) for the full catalog.
+![A sheet of scattered sticker faces in many sizes](hero.svg)
+
+See the [full catalog](https://thegakintherug.github.io/curbside-goodies/sticker-faces/).
 
 ## Faces
 
