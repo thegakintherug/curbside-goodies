@@ -1,0 +1,34 @@
+/* Sticker face set. Usage: <i class="face face-happy" role="img" aria-label="Happy"></i> */
+.face { display:inline-block; width:1em; height:1em; vertical-align:-0.15em; background:center / contain no-repeat; }
+.face-sm { width:16px; height:16px; }
+.face-md { width:32px; height:32px; }
+.face-lg { width:48px; height:48px; }
+.face-xl { width:96px; height:96px; }
+.face-sticker { filter:drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
+.face-happy { background-image:url("svg/face-happy.svg"); }
+.face-neutral { background-image:url("svg/face-neutral.svg"); }
+.face-angry { background-image:url("svg/face-angry.svg"); }
+.face-frustrated { background-image:url("svg/face-frustrated.svg"); }
+.face-insulted { background-image:url("svg/face-insulted.svg"); }
+.face-confused { background-image:url("svg/face-confused.svg"); }
+.face-alarmed { background-image:url("svg/face-alarmed.svg"); }
+.face-sad { background-image:url("svg/face-sad.svg"); }
+.face-anxious { background-image:url("svg/face-anxious.svg"); }
+.face-overeager { background-image:url("svg/face-overeager.svg"); }
+.face-overconfident { background-image:url("svg/face-overconfident.svg"); }
+.face-silly { background-image:url("svg/face-silly.svg"); }
+.face-surprised { background-image:url("svg/face-surprised.svg"); }
+.face-sleepy { background-image:url("svg/face-sleepy.svg"); }
+.face-love { background-image:url("svg/face-love.svg"); }
+.face-wink { background-image:url("svg/face-wink.svg"); }
+.face-proud { background-image:url("svg/face-proud.svg"); }
+.face-calm { background-image:url("svg/face-calm.svg"); }
+.face-curious { background-image:url("svg/face-curious.svg"); }
+.face-shy { background-image:url("svg/face-shy.svg"); }
+.face-bored { background-image:url("svg/face-bored.svg"); }
+.face-relieved { background-image:url("svg/face-relieved.svg"); }
+.face-furious { background-image:url("svg/face-furious.svg"); }
+.face-crying { background-image:url("svg/face-crying.svg"); }
+.face-sick { background-image:url("svg/face-sick.svg"); }
+.face-embarrassed { background-image:url("svg/face-embarrassed.svg"); }
+.face-scared { background-image:url("svg/face-scared.svg"); }
