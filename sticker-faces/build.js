@@ -139,11 +139,12 @@ ${Object.keys(GROUPS).map(section).join('\n')}
 `);
 
 // --- hero.svg: a sticker sheet of randomly scattered faces, various sizes, close but never overlapping ---
-function buildHero({ W = 1600, H = 640, seed = 7, gap = 7, margin = 18 } = {}) {
+function buildHero({ W = 1600, H = 640, seed = 7, gap = 7, margin = 18, hole = null, overlay = '', label = 'Sticker faces' } = {}) {
   let t = seed; const rand = () => { t = (t + 0x6D2B79F5) | 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   const placed = [];
   const fits = (x, y, r) => x - r >= margin && x + r <= W - margin && y - r >= margin && y + r <= H - margin &&
-    placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + r + gap);
+    placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + r + gap) &&
+    (!hole || Math.hypot(x - Math.max(hole.x, Math.min(x, hole.x + hole.w)), y - Math.max(hole.y, Math.min(y, hole.y + hole.h))) >= r + gap);
   // largest first, shrinking until the sheet is full
   for (let r = 118; r >= 20; r *= 0.94) {
     for (let i = 0; i < 900; i++) {
@@ -165,14 +166,22 @@ function buildHero({ W = 1600, H = 640, seed = 7, gap = 7, margin = 18 } = {}) {
     const k = (s.r / 54).toFixed(3); // face art is r=48 inside a 54 die-cut border
     return `<g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.a}) scale(${k})" filter="url(#lift)"><circle r="54" fill="#fff"/><use href="#h-${s.n}" x="-50" y="-50" width="100" height="100"/></g>`;
   }).join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>Sticker faces: a sheet of ${stickers.length} smiley stickers</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>${label}: a sheet of ${stickers.length} smiley stickers</title>
 <defs><filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".22"/></filter>
 ${[...used].map(n => `<symbol id="h-${n}" viewBox="0 0 100 100">${inner(n)}</symbol>`).join('\n')}</defs>
 <rect width="${W}" height="${H}" fill="#f4f2ec"/>
 ${body}
-</svg>\n`;
+${overlay}</svg>\n`;
 }
 fs.writeFileSync(path.join(OUT, 'hero.svg'), buildHero());
+
+// --- repo social preview (1280x640, GitHub recommended): sticker sheet around a title card ---
+{ const W = 1280, H = 640, card = { x: 330, y: 220, w: 620, h: 200 };
+  const overlay = `<g filter="url(#lift)"><rect x="${card.x}" y="${card.y}" width="${card.w}" height="${card.h}" rx="36" fill="#fff"/></g>
+<text x="${W / 2}" y="${card.y + 108}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="66" fill="#1b1b1b">curbside-goodies</text>
+<text x="${W / 2}" y="${card.y + 156}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#6b6b6b">Free stuff left out on the stoop. CC0.</text>`;
+  fs.mkdirSync(path.join(OUT, '..', '.github'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, '..', '.github', 'social-preview.svg'), buildHero({ W, H, seed: 11, hole: { x: card.x - 6, y: card.y - 6, w: card.w + 12, h: card.h + 12 }, overlay, label: 'curbside-goodies' })); }
 
 // --- sticker-faces.zip: everything someone needs to use the set (store-only zip, fixed date so builds are stable) ---
 function zip(files) {
