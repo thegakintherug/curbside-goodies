@@ -4,7 +4,9 @@
 
 **M4 Segment** is a font after the yellow segment signs inside Market-Frankford Line cars. Every character lights slices of one 3×5 cell module, with the dark slices showing through if you want them.
 
-![A dark sign panel reading ALL STOPS-FRANKFORD and NEXT: 13TH ST in yellow segment letters](hero.svg)
+![A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters](hero.svg)
+
+The real sign is 18 characters wide, so it spells Frankford without the second O.
 
 Try it in the [live catalog](https://thegakintherug.github.io/curbside-goodies/the-mf-el/) or [download the font](https://thegakintherug.github.io/curbside-goodies/the-mf-el/m4-segment.zip) (.zip: TTF, WOFF, CSS).
 

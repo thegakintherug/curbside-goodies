@@ -47,11 +47,12 @@ function signRows(lines, x, y0, s, rowGap) {
 }
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// --- hero.svg: two sign lines, like the car signs ---
-function hero({ W = 1600, lines = ['ALL STOPS-FRANKFORD', 'NEXT: 13TH ST'], label = 'M4 Segment' } = {}) {
-  const cols = Math.max(...lines.map(l => l.length)), s = (W - 160) / (cols * ADV), rowH = CAP * s, gap = rowH * 0.55;
+// --- hero.svg: two sign lines, centered on 18 modules like the car signs ---
+const SIGN = 18;
+function hero({ W = 1600, lines = ['ALL STOPS-FRANKFRD', 'NEXT: 13TH ST'], label = 'M4 Segment' } = {}) {
+  const cols = Math.max(SIGN, ...lines.map(l => l.length)), s = (W - 160) / (cols * ADV), rowH = CAP * s, gap = rowH * 0.55;
   const H = Math.round(80 + lines.length * rowH + (lines.length - 1) * gap + 80);
-  const { defs, body } = signRows(lines.map(l => l.padEnd(cols)), 80, 80, s, rowH + gap);
+  const { defs, body } = signRows(lines.map(l => l.padStart(l.length + Math.ceil((cols - l.length) / 2)).padEnd(cols)), 80, 80, s, rowH + gap);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>${label}: ${lines.join(' / ')}</title>
 <defs>${defs}</defs><rect width="${W}" height="${H}" rx="28" fill="${PANEL}"/>
 ${body}
@@ -120,11 +121,11 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid #dedad0;color:#6b6b
 </style></head><body><div class="wrap">
 <nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/the-mf-el">GitHub</a><a class="btn dark" href="m4-segment.zip" download>Download font (.zip)</a></span></nav>
 <p class="wip"><strong>Work in progress, incomplete.</strong> ${count('seen')} of ${chars.length} characters are confirmed against a real sign. The rest are best guesses and may change. <a href="#sure">See which ones</a></p>
-<h1>The MF El</h1><p class="sub">M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module.</p>
-<img class="hero" src="hero.svg" alt="A dark sign panel reading ALL STOPS-FRANKFORD and NEXT: 13TH ST in yellow segment letters">
+<h1>The MF El</h1><p class="sub">M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module. The real sign fits 18, so it spells Frankford without the second O.</p>
+<img class="hero" src="hero.svg" alt="A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters">
 
 <h2>Try it</h2>
-<div class="tester"><label for="t">Sign text</label><input id="t" type="text" value="ALL STOPS-FRANKFORD" maxlength="40" spellcheck="false" autocomplete="off">
+<div class="tester"><label for="t">Sign text</label><input id="t" type="text" value="ALL STOPS-FRANKFRD" maxlength="40" spellcheck="false" autocomplete="off">
 <div class="row"><label><input id="u" type="checkbox" checked> Show unlit slices</label><label>Size <input id="z" type="range" min="24" max="120" value="64"></label></div>
 <div class="stage"><span class="m4-sign" id="preview"><span class="unlit" aria-hidden="true"></span><span class="lit"></span></span></div></div>
 
