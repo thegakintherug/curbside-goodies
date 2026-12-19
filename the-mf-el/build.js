@@ -1,4 +1,4 @@
-// Builds Frankford Sign: fonts/*.ttf + .woff, frankford-sign.css, hero.svg, index.html, frankford-sign.zip
+// Builds M4 Segment: fonts/*.ttf + .woff, m4-segment.css, hero.svg, index.html, m4-segment.zip
 const fs = require('fs');
 const path = require('path');
 const { build, outline, svgPath, ADV, CAP } = require('./font');
@@ -10,25 +10,25 @@ const LIT = '#f2d21b', OFF = '#2c3127', PANEL = '#1b1e17';
 // --- fonts ---
 const { ttf, woff } = build();
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'fonts', 'FrankfordSign-Regular.ttf'), ttf);
-fs.writeFileSync(path.join(OUT, 'fonts', 'FrankfordSign-Regular.woff'), woff);
+fs.writeFileSync(path.join(OUT, 'fonts', 'M4Segment-Regular.ttf'), ttf);
+fs.writeFileSync(path.join(OUT, 'fonts', 'M4Segment-Regular.woff'), woff);
 
 // --- css ---
-fs.writeFileSync(path.join(OUT, 'frankford-sign.css'), `/* Frankford Sign: a font after the yellow segment signs on the Market-Frankford Line. CC0. */
+fs.writeFileSync(path.join(OUT, 'm4-segment.css'), `/* M4 Segment: a font after the yellow segment signs on the Market-Frankford Line. CC0. */
 @font-face {
-  font-family: "Frankford Sign";
-  src: url("fonts/FrankfordSign-Regular.woff") format("woff"), url("fonts/FrankfordSign-Regular.ttf") format("truetype");
+  font-family: "M4 Segment";
+  src: url("fonts/M4Segment-Regular.woff") format("woff"), url("fonts/M4Segment-Regular.ttf") format("truetype");
   font-display: swap;
 }
-.frankford { font-family: "Frankford Sign", ui-monospace, monospace; }
+.m4-segment { font-family: "M4 Segment", ui-monospace, monospace; }
 
 /* A lit sign: put the text in .lit, and the same number of █ in .unlit to show the dark slices behind it. */
-.frankford-sign {
-  display: inline-grid; font-family: "Frankford Sign", ui-monospace, monospace; line-height: 1;
+.m4-sign {
+  display: inline-grid; font-family: "M4 Segment", ui-monospace, monospace; line-height: 1;
   background: ${PANEL}; color: ${LIT}; padding: .3em .45em .1em; border-radius: .18em; white-space: pre;
 }
-.frankford-sign > * { grid-area: 1 / 1; }
-.frankford-sign .unlit { color: ${OFF}; }
+.m4-sign > * { grid-area: 1 / 1; }
+.m4-sign .unlit { color: ${OFF}; }
 `);
 
 // --- drawing helpers (SVG from the font outlines) ---
@@ -48,7 +48,7 @@ function signRows(lines, x, y0, s, rowGap) {
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // --- hero.svg: two sign lines, like the car signs ---
-function hero({ W = 1600, lines = ['ALL STOPS-FRANKFORD', 'NEXT: 13TH ST'], label = 'Frankford Sign' } = {}) {
+function hero({ W = 1600, lines = ['ALL STOPS-FRANKFORD', 'NEXT: 13TH ST'], label = 'M4 Segment' } = {}) {
   const cols = Math.max(...lines.map(l => l.length)), s = (W - 160) / (cols * ADV), rowH = CAP * s, gap = rowH * 0.55;
   const H = Math.round(80 + lines.length * rowH + (lines.length - 1) * gap + 80);
   const { defs, body } = signRows(lines.map(l => l.padEnd(cols)), 80, 80, s, rowH + gap);
@@ -76,14 +76,14 @@ const chars = Object.keys(GLYPHS).filter(c => c !== ' ' && c !== '█');
 const label = ch => /[A-Z0-9]/.test(ch) ? ch : NAMES[ch] || ch;
 const STATUS = { seen: 'Confirmed', unseen: 'Not seen yet', look: 'Needs a look' };
 const count = s => chars.filter(c => status(c) === s).length;
-const card = ch => `<figure class="${status(ch)}"><span class="frankford-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">${esc(ch)}</span></span>
+const card = ch => `<figure class="${status(ch)}"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">${esc(ch)}</span></span>
 <figcaption><b>${esc(label(ch))}</b><code>U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}</code><span class="tag">${STATUS[status(ch)]}</span>${LOOK[ch] ? `<small>${esc(LOOK[ch])}</small>` : ''}</figcaption></figure>`;
 const groups = { Letters: chars.filter(c => /[A-Z]/.test(c)), Digits: chars.filter(c => /[0-9]/.test(c)), Punctuation: chars.filter(c => !/[A-Z0-9]/.test(c)) };
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frankford Sign</title>
-<meta name="claude:search" content="Frankford Sign, a free CC0 display font modeled on the yellow segment destination signs inside Market-Frankford Line subway cars in Philadelphia. Each letter lights slices of a 3 by 5 cell module. The page has a live sign tester, the full character set and the slice map.">
-<link rel="stylesheet" href="frankford-sign.css">
+<title>The MF El: M4 Segment font</title>
+<meta name="claude:search" content="M4 Segment, a free CC0 display font modeled on the yellow segment destination signs inside Market-Frankford Line subway cars in Philadelphia. Each letter lights slices of a 3 by 5 cell module. The page has a live sign tester, the full character set and the slice map.">
+<link rel="stylesheet" href="m4-segment.css">
 <style>
 body{margin:0;background:#f4f2ec;color:#1b1b1b;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
@@ -118,21 +118,21 @@ figcaption small{font-size:12px;line-height:1.3;color:#6b3200}
 pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14px;overflow:auto;font:13px Consolas,monospace}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid #dedad0;color:#6b6b6b;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 </style></head><body><div class="wrap">
-<nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/frankford-sign">GitHub</a><a class="btn dark" href="frankford-sign.zip" download>Download font (.zip)</a></span></nav>
+<nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/the-mf-el">GitHub</a><a class="btn dark" href="m4-segment.zip" download>Download font (.zip)</a></span></nav>
 <p class="wip"><strong>Work in progress, incomplete.</strong> ${count('seen')} of ${chars.length} characters are confirmed against a real sign. The rest are best guesses and may change. <a href="#sure">See which ones</a></p>
-<h1>Frankford Sign</h1><p class="sub">A free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module.</p>
+<h1>The MF El</h1><p class="sub">M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module.</p>
 <img class="hero" src="hero.svg" alt="A dark sign panel reading ALL STOPS-FRANKFORD and NEXT: 13TH ST in yellow segment letters">
 
 <h2>Try it</h2>
 <div class="tester"><label for="t">Sign text</label><input id="t" type="text" value="ALL STOPS-FRANKFORD" maxlength="40" spellcheck="false" autocomplete="off">
 <div class="row"><label><input id="u" type="checkbox" checked> Show unlit slices</label><label>Size <input id="z" type="range" min="24" max="120" value="64"></label></div>
-<div class="stage"><span class="frankford-sign" id="preview"><span class="unlit" aria-hidden="true"></span><span class="lit"></span></span></div></div>
+<div class="stage"><span class="m4-sign" id="preview"><span class="unlit" aria-hidden="true"></span><span class="lit"></span></span></div></div>
 
 <h2>Use</h2>
-<pre>&lt;link rel="stylesheet" href="frankford-sign.css"&gt;
-&lt;p class="frankford"&gt;NEXT: 13TH ST&lt;/p&gt;                    &lt;!-- just the font --&gt;
+<pre>&lt;link rel="stylesheet" href="m4-segment.css"&gt;
+&lt;p class="m4-segment"&gt;NEXT: 13TH ST&lt;/p&gt;                    &lt;!-- just the font --&gt;
 
-&lt;span class="frankford-sign"&gt;                          &lt;!-- a lit sign panel --&gt;
+&lt;span class="m4-sign"&gt;                          &lt;!-- a lit sign panel --&gt;
   &lt;span class="unlit" aria-hidden="true"&gt;█████████████&lt;/span&gt;  &lt;!-- one █ per character --&gt;
   &lt;span class="lit"&gt;NEXT: 13TH ST&lt;/span&gt;
 &lt;/span&gt;</pre>
@@ -160,7 +160,7 @@ t.addEventListener('input',draw);u.addEventListener('change',draw);z.addEventLis
 </body></html>
 `);
 
-// --- frankford-sign.zip (store-only, fixed date so builds are stable) ---
+// --- m4-segment.zip (store-only, fixed date so builds are stable) ---
 function zip(files) {
   const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
   const crc = buf => { let c = 0xFFFFFFFF; for (const x of buf) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -178,10 +178,10 @@ function zip(files) {
   end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(off, 16);
   return Buffer.concat([...local, cd, end]);
 }
-const zipList = ['README.md', 'frankford-sign.css', 'hero.svg', 'fonts/FrankfordSign-Regular.ttf', 'fonts/FrankfordSign-Regular.woff'];
-fs.writeFileSync(path.join(OUT, 'frankford-sign.zip'), zip([
-  ...zipList.map(f => ['frankford-sign/' + f, fs.readFileSync(path.join(OUT, f))]),
-  ['frankford-sign/LICENSE', fs.readFileSync(path.join(OUT, '..', 'LICENSE'))],
+const zipList = ['README.md', 'm4-segment.css', 'hero.svg', 'fonts/M4Segment-Regular.ttf', 'fonts/M4Segment-Regular.woff'];
+fs.writeFileSync(path.join(OUT, 'm4-segment.zip'), zip([
+  ...zipList.map(f => ['m4-segment/' + f, fs.readFileSync(path.join(OUT, f))]),
+  ['m4-segment/LICENSE', fs.readFileSync(path.join(OUT, '..', 'LICENSE'))],
 ]));
 
 console.log(`built ${Object.keys(GLYPHS).length} glyphs: ttf ${ttf.length} B, woff ${woff.length} B`);

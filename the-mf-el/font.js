@@ -100,7 +100,7 @@ class W {
 }
 const sum32 = buf => { let s = 0; const p = Buffer.concat([buf, Buffer.alloc((4 - buf.length % 4) % 4)]); for (let i = 0; i < p.length; i += 4) s = (s + p.readUInt32BE(i)) >>> 0; return s; };
 
-function build({ family = 'Frankford Sign', version = '1.000' } = {}) {
+function build({ family = 'M4 Segment', version = '1.000' } = {}) {
   // glyph order: .notdef, then the table; lowercase letters share their capital
   const chars = Object.keys(GLYPHS);
   const glyphs = [{ name: '.notdef', contours: notdef() }, ...chars.map(ch => ({ ch, contours: outline(ch) }))];

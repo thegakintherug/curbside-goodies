@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MF El: M4 Segment font</title>
+<meta name="claude:search" content="M4 Segment, a free CC0 display font modeled on the yellow segment destination signs inside Market-Frankford Line subway cars in Philadelphia. Each letter lights slices of a 3 by 5 cell module. The page has a live sign tester, the full character set and the slice map.">
+<link rel="stylesheet" href="m4-segment.css">
+<style>
+body{margin:0;background:#f4f2ec;color:#1b1b1b;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+h1{margin:0 0 4px;font-size:30px} h2{margin:36px 0 12px;font-size:20px}
+.sub{color:#6b6b6b;margin:0}
+.hero{display:block;width:100%;height:auto;margin:18px 0 8px;border-radius:16px}
+code{font:12px Consolas,monospace;background:#ece8de;padding:1px 5px;border-radius:5px}
+nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 22px}
+nav span{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+a{color:#1b1b1b}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #1b1b1b;background:#fff;color:#1b1b1b;font:600 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1b1b1b;color:#fff} .btn:hover{background:#1b1b1b;color:#fff}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+.tester{background:#fff;border:1px solid #dedad0;border-radius:16px;padding:16px}
+.tester label{display:block;font-weight:600;margin-bottom:6px}
+.tester input[type=text]{width:100%;box-sizing:border-box;font:16px Consolas,monospace;padding:10px 12px;border:1.5px solid #1b1b1b;border-radius:10px;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;color:#4a4a4a}
+.stage{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+#preview{font-size:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+figure{margin:0;background:#fff;border:1px solid #dedad0;border-radius:16px;padding:14px 10px;text-align:center}
+.big{font-size:56px}
+figcaption{display:grid;gap:4px;justify-items:center;margin-top:8px}
+.wip{margin:0 0 22px;padding:12px 16px;background:#f2d21b;border:2px solid #1b1b1b;border-radius:12px}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.seen .tag{background:#dcefdc;color:#1d5426} .unseen .tag{background:#e6e3da;color:#4a4a4a} .look .tag{background:#ffd9b0;color:#6b3200}
+figure.unseen{border:2px dashed #a8a292;padding:13px 9px} figure.look{border:2px solid #d9700f;background:#fff8ef;padding:13px 9px}
+figcaption small{font-size:12px;line-height:1.3;color:#6b3200}
+.key{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.how{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.how p{max-width:560px;margin:0 0 10px}
+pre{background:#fff;border:1px solid #dedad0;border-radius:12px;padding:12px 14px;overflow:auto;font:13px Consolas,monospace}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #dedad0;color:#6b6b6b;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+</style></head><body><div class="wrap">
+<nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/the-mf-el">GitHub</a><a class="btn dark" href="m4-segment.zip" download>Download font (.zip)</a></span></nav>
+<p class="wip"><strong>Work in progress, incomplete.</strong> 28 of 53 characters are confirmed against a real sign. The rest are best guesses and may change. <a href="#sure">See which ones</a></p>
+<h1>The MF El</h1><p class="sub">M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module.</p>
+<img class="hero" src="hero.svg" alt="A dark sign panel reading ALL STOPS-FRANKFORD and NEXT: 13TH ST in yellow segment letters">
+
+<h2>Try it</h2>
+<div class="tester"><label for="t">Sign text</label><input id="t" type="text" value="ALL STOPS-FRANKFORD" maxlength="40" spellcheck="false" autocomplete="off">
+<div class="row"><label><input id="u" type="checkbox" checked> Show unlit slices</label><label>Size <input id="z" type="range" min="24" max="120" value="64"></label></div>
+<div class="stage"><span class="m4-sign" id="preview"><span class="unlit" aria-hidden="true"></span><span class="lit"></span></span></div></div>
+
+<h2>Use</h2>
+<pre>&lt;link rel="stylesheet" href="m4-segment.css"&gt;
+&lt;p class="m4-segment"&gt;NEXT: 13TH ST&lt;/p&gt;                    &lt;!-- just the font --&gt;
+
+&lt;span class="m4-sign"&gt;                          &lt;!-- a lit sign panel --&gt;
+  &lt;span class="unlit" aria-hidden="true"&gt;█████████████&lt;/span&gt;  &lt;!-- one █ per character --&gt;
+  &lt;span class="lit"&gt;NEXT: 13TH ST&lt;/span&gt;
+&lt;/span&gt;</pre>
+<p>Capitals only; lowercase types the same letters. The font is monospaced, so the <code>█</code> character (the whole module, every slice lit) lines up under any text and shows the dark slices like the real sign.</p>
+
+<h2 id="sure">How sure are we?</h2>
+<ul class="key">
+<li class="seen"><span class="tag">Confirmed</span> 28 characters match a real sign, from a photo or seen in person.</li>
+<li class="unseen"><span class="tag">Not seen yet</span> 11 have not been seen on a sign, but follow plainly from confirmed ones.</li>
+<li class="look"><span class="tag">Needs a look</span> 14 are not confirmed and have a specific doubt, noted on the card.</li>
+</ul>
+
+<h2>Letters</h2><div class="grid"><figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">A</span></span>
+<figcaption><b>A</b><code>U+0041</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">B</span></span>
+<figcaption><b>B</b><code>U+0042</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">C</span></span>
+<figcaption><b>C</b><code>U+0043</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">D</span></span>
+<figcaption><b>D</b><code>U+0044</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">E</span></span>
+<figcaption><b>E</b><code>U+0045</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">F</span></span>
+<figcaption><b>F</b><code>U+0046</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">G</span></span>
+<figcaption><b>G</b><code>U+0047</code><span class="tag">Needs a look</span><small>Bar stops halfway. Where exactly does it end?</small></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">H</span></span>
+<figcaption><b>H</b><code>U+0048</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">I</span></span>
+<figcaption><b>I</b><code>U+0049</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">J</span></span>
+<figcaption><b>J</b><code>U+004A</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">K</span></span>
+<figcaption><b>K</b><code>U+004B</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">L</span></span>
+<figcaption><b>L</b><code>U+004C</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">M</span></span>
+<figcaption><b>M</b><code>U+004D</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">N</span></span>
+<figcaption><b>N</b><code>U+004E</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">O</span></span>
+<figcaption><b>O</b><code>U+004F</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">P</span></span>
+<figcaption><b>P</b><code>U+0050</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">Q</span></span>
+<figcaption><b>Q</b><code>U+0051</code><span class="tag">Needs a look</span><small>Tail shape is a guess</small></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">R</span></span>
+<figcaption><b>R</b><code>U+0052</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">S</span></span>
+<figcaption><b>S</b><code>U+0053</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">T</span></span>
+<figcaption><b>T</b><code>U+0054</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">U</span></span>
+<figcaption><b>U</b><code>U+0055</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">V</span></span>
+<figcaption><b>V</b><code>U+0056</code><span class="tag">Needs a look</span><small>Uses the unconfirmed steep cut</small></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">W</span></span>
+<figcaption><b>W</b><code>U+0057</code><span class="tag">Needs a look</span><small>Drawn as the M flipped</small></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">X</span></span>
+<figcaption><b>X</b><code>U+0058</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">Y</span></span>
+<figcaption><b>Y</b><code>U+0059</code><span class="tag">Needs a look</span><small>Fits a blurry photo, needs a sharp one</small></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">Z</span></span>
+<figcaption><b>Z</b><code>U+005A</code><span class="tag">Needs a look</span><small>Uses the unconfirmed steep cut</small></figcaption></figure></div>
+<h2>Digits</h2><div class="grid"><figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">0</span></span>
+<figcaption><b>0</b><code>U+0030</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">1</span></span>
+<figcaption><b>1</b><code>U+0031</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">2</span></span>
+<figcaption><b>2</b><code>U+0032</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">3</span></span>
+<figcaption><b>3</b><code>U+0033</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">4</span></span>
+<figcaption><b>4</b><code>U+0034</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">5</span></span>
+<figcaption><b>5</b><code>U+0035</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">6</span></span>
+<figcaption><b>6</b><code>U+0036</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">7</span></span>
+<figcaption><b>7</b><code>U+0037</code><span class="tag">Needs a look</span><small>Uses the unconfirmed steep cut</small></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">8</span></span>
+<figcaption><b>8</b><code>U+0038</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">9</span></span>
+<figcaption><b>9</b><code>U+0039</code><span class="tag">Confirmed</span></figcaption></figure></div>
+<h2>Punctuation</h2><div class="grid"><figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">-</span></span>
+<figcaption><b>hyphen</b><code>U+002D</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">.</span></span>
+<figcaption><b>period</b><code>U+002E</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">,</span></span>
+<figcaption><b>comma</b><code>U+002C</code><span class="tag">Needs a look</span><small>Tail curves at the corner</small></figcaption></figure>
+<figure class="seen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">:</span></span>
+<figcaption><b>colon</b><code>U+003A</code><span class="tag">Confirmed</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">;</span></span>
+<figcaption><b>semicolon</b><code>U+003B</code><span class="tag">Needs a look</span><small>Tail curves at the corner</small></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">'</span></span>
+<figcaption><b>quote</b><code>U+0027</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">&quot;</span></span>
+<figcaption><b>double quote</b><code>U+0022</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">!</span></span>
+<figcaption><b>exclamation</b><code>U+0021</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">?</span></span>
+<figcaption><b>question</b><code>U+003F</code><span class="tag">Needs a look</span><small>Hook shape is a guess</small></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">/</span></span>
+<figcaption><b>slash</b><code>U+002F</code><span class="tag">Needs a look</span><small>Uses the unconfirmed steep cut</small></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">\</span></span>
+<figcaption><b>backslash</b><code>U+005C</code><span class="tag">Needs a look</span><small>Uses the unconfirmed steep cut</small></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">(</span></span>
+<figcaption><b>paren left</b><code>U+0028</code><span class="tag">Needs a look</span><small>Close to a C</small></figcaption></figure>
+<figure class="look"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">)</span></span>
+<figcaption><b>paren right</b><code>U+0029</code><span class="tag">Needs a look</span><small>Close to a backwards C</small></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">+</span></span>
+<figcaption><b>plus</b><code>U+002B</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">=</span></span>
+<figcaption><b>equals</b><code>U+003D</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">_</span></span>
+<figcaption><b>underscore</b><code>U+005F</code><span class="tag">Not seen yet</span></figcaption></figure>
+<figure class="unseen"><span class="m4-sign big" aria-hidden="true"><span class="unlit">█</span><span class="lit">·</span></span>
+<figcaption><b>middle dot</b><code>U+00B7</code><span class="tag">Not seen yet</span></figcaption></figure></div>
+
+<h2>How it's cut</h2>
+<div class="how"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 280" width="176" height="280" role="img"><title>The sign module's slices: one quadrant, mirrored four ways</title>
+<rect width="100%" height="100%" rx="10" fill="#1b1e17"/>
+<path d="M25.2 25.2L36.0 36.0L10.0 62.0L10.6 53.9L12.5 45.9L15.7 38.4L19.9 31.4Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 62.0L10.0 10.0L25.2 25.2L19.9 31.4L15.7 38.4L12.5 45.9L10.6 53.9Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M44.7 44.7L62.0 62.0L36.0 62.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 36.0L44.7 44.7L36.0 62.0L10.0 62.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 10.0L36.0 36.0L25.2 25.2L31.4 19.9L38.4 15.7L45.9 12.5L53.9 10.6Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M25.2 25.2L10.0 10.0L62.0 10.0L53.9 10.6L45.9 12.5L38.4 15.7L31.4 19.9Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 10.0L62.0 62.0L44.7 44.7Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 10.0L44.7 44.7L36.0 36.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M27.3 96.7L10.0 114.0L23.0 88.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M27.3 79.3L36.0 88.0L27.3 96.7L23.0 88.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 62.0L23.0 88.0L10.0 114.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 62.0L27.3 79.3L23.0 88.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 114.0L10.0 114.0L27.3 96.7Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 88.0L62.0 114.0L36.0 114.0L27.3 96.7Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 62.0L62.0 62.0L36.0 88.0L27.3 79.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 62.0L36.0 62.0L27.3 79.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 62.0L62.0 114.0L36.0 88.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 114.0L36.0 140.0L10.0 140.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 114.0L36.0 114.0L44.7 131.3L36.0 140.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 114.0L62.0 114.0L44.7 131.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M49.0 140.0L36.0 140.0L44.7 131.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 114.0L49.0 140.0L44.7 131.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 114.0L62.0 140.0L49.0 140.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 10.0L79.3 44.7L62.0 62.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 10.0L88.0 36.0L79.3 44.7Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 62.0L62.0 62.0L79.3 44.7Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 36.0L88.0 62.0L79.3 44.7Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 10.0L88.0 10.0L88.0 36.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 62.0L79.3 79.3L62.0 114.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M79.3 79.3L88.0 88.0L62.0 114.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 88.0L88.0 114.0L62.0 114.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 62.0L88.0 62.0L79.3 79.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 62.0L88.0 88.0L79.3 79.3Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 114.0L88.0 140.0L62.0 140.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 114.0L88.0 114.0L88.0 140.0Z" fill="#4a4720" stroke="#8f8a4a" stroke-width="1"/><path d="M156.1 31.4L160.3 38.4L163.5 45.9L165.4 53.9L166.0 62.0L140.0 36.0L150.8 25.2Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M165.4 53.9L163.5 45.9L160.3 38.4L156.1 31.4L150.8 25.2L166.0 10.0L166.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 62.0L114.0 62.0L131.3 44.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 62.0L140.0 62.0L131.3 44.7L140.0 36.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M122.1 10.6L130.1 12.5L137.6 15.7L144.6 19.9L150.8 25.2L140.0 36.0L114.0 10.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M144.6 19.9L137.6 15.7L130.1 12.5L122.1 10.6L114.0 10.0L166.0 10.0L150.8 25.2Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M131.3 44.7L114.0 62.0L114.0 10.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 36.0L131.3 44.7L114.0 10.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M153.0 88.0L166.0 114.0L148.7 96.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M153.0 88.0L148.7 96.7L140.0 88.0L148.7 79.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 114.0L153.0 88.0L166.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M153.0 88.0L148.7 79.3L166.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M148.7 96.7L166.0 114.0L140.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M148.7 96.7L140.0 114.0L114.0 114.0L140.0 88.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M148.7 79.3L140.0 88.0L114.0 62.0L140.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M148.7 79.3L140.0 62.0L166.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 88.0L114.0 114.0L114.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 140.0L140.0 140.0L166.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 140.0L131.3 131.3L140.0 114.0L166.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M131.3 131.3L114.0 114.0L140.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M131.3 131.3L140.0 140.0L127.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M131.3 131.3L127.0 140.0L114.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M127.0 140.0L114.0 140.0L114.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 62.0L96.7 44.7L114.0 10.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M96.7 44.7L88.0 36.0L114.0 10.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M96.7 44.7L114.0 62.0L88.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M96.7 44.7L88.0 62.0L88.0 36.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 36.0L88.0 10.0L114.0 10.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 114.0L96.7 79.3L114.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 114.0L88.0 88.0L96.7 79.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 114.0L88.0 114.0L88.0 88.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M96.7 79.3L88.0 62.0L114.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M96.7 79.3L88.0 88.0L88.0 62.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 140.0L88.0 140.0L114.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 140.0L88.0 114.0L114.0 114.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M19.9 248.6L15.7 241.6L12.5 234.1L10.6 226.1L10.0 218.0L36.0 244.0L25.2 254.8Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M10.6 226.1L12.5 234.1L15.7 241.6L19.9 248.6L25.2 254.8L10.0 270.0L10.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 218.0L62.0 218.0L44.7 235.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 218.0L36.0 218.0L44.7 235.3L36.0 244.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M53.9 269.4L45.9 267.5L38.4 264.3L31.4 260.1L25.2 254.8L36.0 244.0L62.0 270.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M31.4 260.1L38.4 264.3L45.9 267.5L53.9 269.4L62.0 270.0L10.0 270.0L25.2 254.8Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M44.7 235.3L62.0 218.0L62.0 270.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 244.0L44.7 235.3L62.0 270.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M23.0 192.0L10.0 166.0L27.3 183.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M23.0 192.0L27.3 183.3L36.0 192.0L27.3 200.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 166.0L23.0 192.0L10.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M23.0 192.0L27.3 200.7L10.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M27.3 183.3L10.0 166.0L36.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M27.3 183.3L36.0 166.0L62.0 166.0L36.0 192.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M27.3 200.7L36.0 192.0L62.0 218.0L36.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M27.3 200.7L36.0 218.0L10.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 192.0L62.0 166.0L62.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M10.0 140.0L36.0 140.0L10.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M36.0 140.0L44.7 148.7L36.0 166.0L10.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M44.7 148.7L62.0 166.0L36.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M44.7 148.7L36.0 140.0L49.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M44.7 148.7L49.0 140.0L62.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M49.0 140.0L62.0 140.0L62.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 218.0L79.3 235.3L62.0 270.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M79.3 235.3L88.0 244.0L62.0 270.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M79.3 235.3L62.0 218.0L88.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M79.3 235.3L88.0 218.0L88.0 244.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 244.0L88.0 270.0L62.0 270.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 166.0L79.3 200.7L62.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 166.0L88.0 192.0L79.3 200.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 166.0L88.0 166.0L88.0 192.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M79.3 200.7L88.0 218.0L62.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M79.3 200.7L88.0 192.0L88.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M62.0 140.0L88.0 140.0L62.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 140.0L88.0 166.0L62.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M150.8 254.8L140.0 244.0L166.0 218.0L165.4 226.1L163.5 234.1L160.3 241.6L156.1 248.6Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 218.0L166.0 270.0L150.8 254.8L156.1 248.6L160.3 241.6L163.5 234.1L165.4 226.1Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M131.3 235.3L114.0 218.0L140.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 244.0L131.3 235.3L140.0 218.0L166.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 270.0L140.0 244.0L150.8 254.8L144.6 260.1L137.6 264.3L130.1 267.5L122.1 269.4Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M150.8 254.8L166.0 270.0L114.0 270.0L122.1 269.4L130.1 267.5L137.6 264.3L144.6 260.1Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 270.0L114.0 218.0L131.3 235.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 270.0L131.3 235.3L140.0 244.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M148.7 183.3L166.0 166.0L153.0 192.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M148.7 200.7L140.0 192.0L148.7 183.3L153.0 192.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 218.0L153.0 192.0L166.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 218.0L148.7 200.7L153.0 192.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 166.0L166.0 166.0L148.7 183.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 192.0L114.0 166.0L140.0 166.0L148.7 183.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 218.0L114.0 218.0L140.0 192.0L148.7 200.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 218.0L140.0 218.0L148.7 200.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 218.0L114.0 166.0L140.0 192.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 166.0L140.0 140.0L166.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M166.0 166.0L140.0 166.0L131.3 148.7L140.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M140.0 166.0L114.0 166.0L131.3 148.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M127.0 140.0L140.0 140.0L131.3 148.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 166.0L127.0 140.0L131.3 148.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 166.0L114.0 140.0L127.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 270.0L96.7 235.3L114.0 218.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 270.0L88.0 244.0L96.7 235.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 218.0L114.0 218.0L96.7 235.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 244.0L88.0 218.0L96.7 235.3Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 270.0L88.0 270.0L88.0 244.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 218.0L96.7 200.7L114.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M96.7 200.7L88.0 192.0L114.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 192.0L88.0 166.0L114.0 166.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 218.0L88.0 218.0L96.7 200.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M88.0 218.0L88.0 192.0L96.7 200.7Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 166.0L88.0 140.0L114.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/><path d="M114.0 166.0L88.0 166.0L88.0 140.0Z" fill="#2c3127" stroke="#8f8a4a" stroke-width="1"/>
+<path d="M88 10V270M10 140H166" stroke="#9fd8ff" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg>
+<div><p>Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z, 7 and slashes; a vertical cut down the center, top to bottom, ends the G's bar. No photo confirms the steep or center cuts yet. The outer corners are rounded.</p>
+<p>A glyph is just a list of lit slices. To change the cuts or a letter, edit <code>slices.js</code> or <code>glyphs.js</code> and run <code>node build.js</code>.</p></div></div>
+
+<footer><a href="../">← Back to curbside-goodies</a><span>Free to use, <a href="https://github.com/thegakintherug/curbside-goodies/blob/main/LICENSE">CC0</a>. No credit needed. Not affiliated with SEPTA.</span></footer>
+</div>
+<script>{const t=document.getElementById('t'),u=document.getElementById('u'),z=document.getElementById('z'),p=document.getElementById('preview'),un=p.querySelector('.unlit'),li=p.querySelector('.lit');
+const draw=()=>{const s=t.value.toUpperCase()||' ';li.textContent=s;un.textContent='█'.repeat([...s].length);un.style.visibility=u.checked?'':'hidden';p.style.fontSize=z.value+'px'};
+t.addEventListener('input',draw);u.addEventListener('change',draw);z.addEventListener('input',draw);draw();}</script>
+</body></html>
