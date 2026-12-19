@@ -121,7 +121,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid #dedad0;color:#6b6b
 </style></head><body><div class="wrap">
 <nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/the-mf-el">GitHub</a><a class="btn dark" href="m4-segment.zip" download>Download font (.zip)</a></span></nav>
 <p class="wip"><strong>Work in progress, incomplete.</strong> ${count('seen')} of ${chars.length} characters are confirmed against a real sign. The rest are best guesses and may change. <a href="#sure">See which ones</a></p>
-<h1>The MF El</h1><p class="sub">M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module. The real sign fits 18, so it spells Frankford without the second O.</p>
+<h1>The MF El</h1><p class="sub">M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module. The M4 display is 18 blocks.</p>
 <img class="hero" src="hero.svg" alt="A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters">
 
 <h2>Try it</h2>
