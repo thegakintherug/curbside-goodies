@@ -6,7 +6,7 @@
 
 ![A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters](hero.svg)
 
-The real sign is 18 characters wide, so it spells Frankford without the second O.
+The M4 display is 18 blocks.
 
 Try it in the [live catalog](https://thegakintherug.github.io/curbside-goodies/the-mf-el/) or [download the font](https://thegakintherug.github.io/curbside-goodies/the-mf-el/m4-segment.zip) (.zip: TTF, WOFF, CSS).
 
