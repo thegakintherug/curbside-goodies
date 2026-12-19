@@ -10,10 +10,11 @@ See the [full catalog](https://thegakintherug.github.io/curbside-goodies/sticker
 
 | Group | Faces |
 |---|---|
-| Core | happy, neutral, angry, frustrated, insulted, confused, alarmed, sad, anxious, overeager, overconfident |
-| Classic | silly, surprised, sleepy, love, wink, proud |
-| Mild | calm, curious, shy, bored, relieved |
-| Strong | furious, crying, sick, embarrassed, scared |
+| Happy | happy, love, proud, silly, wink, calm, relieved |
+| Down | sad, crying, bored, sleepy, sick |
+| Mad | angry, furious, frustrated, insulted |
+| Worried | anxious, scared, alarmed, embarrassed, shy |
+| Thinking | neutral, curious, confused, surprised, overeager, overconfident |
 
 ## Use
 
