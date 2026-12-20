@@ -7,7 +7,7 @@
 //   .    nothing
 //   T R B L   triangles of the cell's X (top, right, bottom, left), in any mix: TLB is a notch on the right
 // Optional s: bands, polygons in cell units [[x, y], ...], y down; every slice whose
-// center falls inside is lit. V, Z, 7 and the slashes use bands for their steep sides, G for its half-cell bar.
+// center falls inside is lit. V, Z, 7 and the slashes use bands for their steep sides.
 // Lowercase letters use the capitals.
 
 const GLYPHS = {
@@ -17,7 +17,7 @@ const GLYPHS = {
   D: { m: 'F F O/F . F/F . F/F . F/F F O' },
   E: { m: 'F F F/F . ./F F ./F . ./F F F' },
   F: { m: 'F F F/F . ./F F ./F . ./F . .' },
-  G: { m: 'O F O/F . ./F . F/F . F/O F O', s: [[[1.5, 2], [2, 2], [2, 3], [1.5, 3]]] },
+  G: { m: 'O F O/F . ./F R F/F . F/O F O' },
   H: { m: 'F . F/F . F/F F F/F . F/F . F' },
   I: { m: '. F ./. F ./. F ./. F ./. F .' }, // same as 1 on the sign
   J: { m: '. . F/. . F/. . F/F . F/O F O' },
@@ -80,10 +80,9 @@ const NAMES = {
 // How sure we are of each glyph. SEEN: matches a real sign, from a photo or seen in person (8). LOOK: a guess with a
 // specific doubt. Anything in neither is a guess that follows plainly from confirmed glyphs.
 // When a sign confirms one, move it to SEEN.
-const SEEN = 'ABDEFHIKLMNOPRSTUX01345689-:';
+const SEEN = 'ABDEFGHIKLMNOPRSTUX012345689-:';
 const LOOK = {
   C: 'An O with the middle right slice out, from memory',
-  G: 'Bar stops halfway. Where exactly does it end?',
   Q: 'Tail shape is a guess',
   V: 'Uses the unconfirmed steep cut',
   W: 'Drawn as the M flipped',

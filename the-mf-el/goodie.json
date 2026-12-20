@@ -3,7 +3,7 @@
   "name": "The MF El",
   "summary": "M4 Segment, a font after the Market-Frankford Line car signs: TTF, WOFF, and CSS for a lit sign panel.",
   "intro": "M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module. The M4 display is 18 blocks.",
-  "wip": "28 of 53 characters are confirmed against a real sign. The rest are best guesses and may change.",
+  "wip": "30 of 53 characters are confirmed against a real sign. The rest are best guesses and may change.",
   "disclaimer": "Not affiliated with SEPTA.",
   "hero": {
     "file": "hero.svg",
@@ -69,8 +69,7 @@
           "char": "G",
           "label": "G",
           "code": "U+0047",
-          "status": "look",
-          "note": "Bar stops halfway. Where exactly does it end?"
+          "status": "seen"
         },
         {
           "char": "H",
@@ -212,7 +211,7 @@
           "char": "2",
           "label": "2",
           "code": "U+0032",
-          "status": "unseen"
+          "status": "seen"
         },
         {
           "char": "3",
