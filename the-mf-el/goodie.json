@@ -44,7 +44,8 @@
           "char": "C",
           "label": "C",
           "code": "U+0043",
-          "status": "unseen"
+          "status": "look",
+          "note": "An O with the middle right slice out, from memory"
         },
         {
           "char": "D",
