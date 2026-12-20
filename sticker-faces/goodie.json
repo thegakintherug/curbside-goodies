@@ -1,8 +1,8 @@
 {
   "slug": "sticker-faces",
   "name": "Sticker faces",
-  "summary": "27 mood stickers as SVGs, a sprite, and CSS classes.",
-  "intro": "27 flat, colorful smiley stickers, one per mood.",
+  "summary": "32 mood stickers as SVGs, a sprite, and CSS classes.",
+  "intro": "32 flat, colorful smiley stickers, one per mood.",
   "hero": {
     "file": "hero.svg",
     "width": 1600,
@@ -40,7 +40,12 @@
     "svg/face-crying.svg",
     "svg/face-sick.svg",
     "svg/face-embarrassed.svg",
-    "svg/face-scared.svg"
+    "svg/face-scared.svg",
+    "svg/face-excited.svg",
+    "svg/face-inspired.svg",
+    "svg/face-grateful.svg",
+    "svg/face-nostalgic.svg",
+    "svg/face-lonely.svg"
   ],
   "groups": [
     {
@@ -80,6 +85,16 @@
           "name": "Relieved",
           "className": "face-relieved",
           "file": "svg/face-relieved.svg"
+        },
+        {
+          "name": "Excited",
+          "className": "face-excited",
+          "file": "svg/face-excited.svg"
+        },
+        {
+          "name": "Grateful",
+          "className": "face-grateful",
+          "file": "svg/face-grateful.svg"
         }
       ]
     },
@@ -110,6 +125,11 @@
           "name": "Sick",
           "className": "face-sick",
           "file": "svg/face-sick.svg"
+        },
+        {
+          "name": "Lonely",
+          "className": "face-lonely",
+          "file": "svg/face-lonely.svg"
         }
       ]
     },
@@ -200,6 +220,16 @@
           "name": "Overconfident",
           "className": "face-overconfident",
           "file": "svg/face-overconfident.svg"
+        },
+        {
+          "name": "Inspired",
+          "className": "face-inspired",
+          "file": "svg/face-inspired.svg"
+        },
+        {
+          "name": "Nostalgic",
+          "className": "face-nostalgic",
+          "file": "svg/face-nostalgic.svg"
         }
       ]
     }
