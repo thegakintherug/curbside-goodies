@@ -1,8 +1,8 @@
 {
   "slug": "sticker-faces",
   "name": "Sticker faces",
-  "summary": "32 mood stickers as SVGs, a sprite, and CSS classes.",
-  "intro": "32 flat, colorful smiley stickers, one per mood.",
+  "summary": "34 mood stickers as SVGs, a sprite, and CSS classes.",
+  "intro": "34 flat, colorful smiley stickers, one per mood.",
   "hero": {
     "file": "hero.svg",
     "width": 1600,
@@ -45,7 +45,9 @@
     "svg/face-inspired.svg",
     "svg/face-grateful.svg",
     "svg/face-nostalgic.svg",
-    "svg/face-lonely.svg"
+    "svg/face-lonely.svg",
+    "svg/face-annoyed.svg",
+    "svg/face-sarcastic.svg"
   ],
   "groups": [
     {
@@ -155,6 +157,11 @@
           "name": "Insulted",
           "className": "face-insulted",
           "file": "svg/face-insulted.svg"
+        },
+        {
+          "name": "Annoyed",
+          "className": "face-annoyed",
+          "file": "svg/face-annoyed.svg"
         }
       ]
     },
@@ -230,6 +237,11 @@
           "name": "Nostalgic",
           "className": "face-nostalgic",
           "file": "svg/face-nostalgic.svg"
+        },
+        {
+          "name": "Sarcastic",
+          "className": "face-sarcastic",
+          "file": "svg/face-sarcastic.svg"
         }
       ]
     }

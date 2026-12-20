@@ -6,6 +6,8 @@ const OUT = __dirname;
 const S = 'fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"';
 const eye = (x, y, r = 4.5) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.3}" fill="#111"/>`;
 const bigEye = (x, y, r, p = 3, dx = 0, dy = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="${x + dx}" cy="${y + dy}" r="${p}" fill="#111"/>`;
+// half-closed eye: a flat lid with the white below it and the pupil tucked under, dx to one side
+const halfEye = (x, y, dx = 0, r = 10, p = 3.6) => `<path d="M${x - r} ${y} A${r} ${r} 0 0 0 ${x + r} ${y} Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M${x + dx - p} ${y} A${p} ${p + 2.4} 0 0 0 ${x + dx + p} ${y} Z" fill="#111"/><path d="M${x - r - 1} ${y} H${x + r + 1}" ${S}/>`;
 const drop = (x, y) => `<path d="M${x} ${y} Q${x + 7} ${y + 12} ${x} ${y + 16} Q${x - 7} ${y + 12} ${x} ${y} Z" fill="#fff" stroke="#111" stroke-width="2.5"/>`;
 const heart = (x, y, s = 1) => { const p = (dx, dy) => `${+(x + dx * s).toFixed(1)} ${+(y + dy * s).toFixed(1)}`;
   return `<path d="M${p(0, 8)} C${p(-13, 0)} ${p(-9, -11)} ${p(0, -4)} C${p(9, -11)} ${p(13, 0)} ${p(0, 8)} Z" fill="#d1102e" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`; };
@@ -58,6 +60,9 @@ const FACES = {
   grateful: ['#ffbd7a', `<path d="M27 39 Q36 29 45 39 M55 39 Q64 29 73 39" ${S}/><path d="M35 48 Q50 60 65 48" ${S}/><path d="M50 60 Q43 59 42 67 L40 76 L32 83 L39 92 Q45 91 50 85 Q55 91 61 92 L68 83 L60 76 L58 67 Q57 59 50 60 Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 61 V84" stroke="#111" stroke-width="3" stroke-linecap="round"/>`+blush(0.6)],
   nostalgic: ['#c98a62', `<g transform="translate(11 1) rotate(-5 50 36)"><path d="M26 25 L40 20 M74 25 L60 20" ${S}/><path d="M28 33 Q36 40 44 33 M56 33 Q64 40 72 33" ${S}/><path d="M43 48 Q53 58 64 48" ${S}/></g><g transform="translate(34.5 71.5) rotate(12)"><g fill="#8a5530" stroke="#111" stroke-width="3.5"><circle cx="-13.5" cy="-11.5" r="6.5"/><circle cx="13.5" cy="-11.5" r="6.5"/><ellipse cx="0" cy="1" rx="18" ry="16"/></g><ellipse cx="0" cy="7" rx="8" ry="6.5" fill="#f4dcb4"/><circle cx="-7.5" cy="-2" r="2.6" fill="#111"/><circle cx="7.5" cy="-2" r="2.6" fill="#111"/><ellipse cx="0" cy="4.5" rx="3.6" ry="2.6" fill="#111"/></g>`],
   lonely: ['#5f93a3', `<path d="M23 38 L40 31 M77 38 L60 31" ${S}/>`+bigEye(34,50,9,4,-3,3)+bigEye(66,50,9,4,-3,3)+`<path d="M42 77 Q50 70 58 77" ${S}/>`],
+
+  annoyed: ['#ff7457', `<g transform="rotate(7 55 50)">`+halfEye(41,40,-5)+halfEye(71,40,-5)+`<path d="M49 67 Q59 60 69 66" ${S}/></g>`],
+  sarcastic: ['#b8739f', `<path d="M24 37 H43 M56 29 Q66 19 76 28" ${S}/>`+eye(35,46,4)+eye(65,44,4.5)+`<path d="M34 69 Q54 74 70 59" ${S}/>`],
 };
 
 const title = n => n[0].toUpperCase() + n.slice(1);
@@ -88,9 +93,9 @@ fs.writeFileSync(path.join(OUT, 'faces.css'),
 const GROUPS = {
   Happy: ['happy', 'love', 'proud', 'silly', 'wink', 'calm', 'relieved', 'excited', 'grateful'],
   Down: ['sad', 'crying', 'bored', 'sleepy', 'sick', 'lonely'],
-  Mad: ['angry', 'furious', 'frustrated', 'insulted'],
+  Mad: ['angry', 'furious', 'frustrated', 'insulted', 'annoyed'],
   Worried: ['anxious', 'scared', 'alarmed', 'embarrassed', 'shy'],
-  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic'],
+  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic', 'sarcastic'],
 };
 { const all = Object.values(GROUPS).flat();
   if (all.length !== names.length || new Set(all).size !== all.length || !names.every(n => all.includes(n))) throw new Error('every face must be in exactly one group'); }
