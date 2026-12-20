@@ -13,7 +13,7 @@
 const GLYPHS = {
   A: { m: 'O F O/F . F/F F F/F . F/F . F' },
   B: { m: 'F F O/F . F/F F TLB/F . F/F F O' },
-  C: { m: 'O F O/F . ./F . ./F . ./O F O' },
+  C: { m: 'O F O/F . F/F . ./F . F/O F O' },
   D: { m: 'F F O/F . F/F . F/F . F/F F O' },
   E: { m: 'F F F/F . ./F F ./F . ./F F F' },
   F: { m: 'F F F/F . ./F F ./F . ./F . .' },
@@ -82,6 +82,7 @@ const NAMES = {
 // When a sign confirms one, move it to SEEN.
 const SEEN = 'ABDEFHIKLMNOPRSTUX01345689-:';
 const LOOK = {
+  C: 'An O with the middle right slice out, from memory',
   G: 'Bar stops halfway. Where exactly does it end?',
   Q: 'Tail shape is a guess',
   V: 'Uses the unconfirmed steep cut',
