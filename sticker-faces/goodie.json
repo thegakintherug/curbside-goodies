@@ -1,0 +1,207 @@
+{
+  "slug": "sticker-faces",
+  "name": "Sticker faces",
+  "summary": "27 mood stickers as SVGs, a sprite, and CSS classes.",
+  "intro": "27 flat, colorful smiley stickers, one per mood.",
+  "hero": {
+    "file": "hero.svg",
+    "width": 1600,
+    "height": 640,
+    "alt": "A sheet of scattered smiley stickers in many sizes"
+  },
+  "zip": "sticker-faces.zip",
+  "usage": "<link rel=\"stylesheet\" href=\"faces.css\">\n<i class=\"face face-happy\" role=\"img\" aria-label=\"Happy\"></i>          <!-- 1em, sizes: face-sm/md/lg/xl -->\n<svg width=\"48\" height=\"48\"><use href=\"faces-sprite.svg#face-happy\"/></svg>  <!-- sprite -->\n<img src=\"svg/face-happy.svg\" alt=\"Happy\" width=\"48\">                   <!-- single file -->",
+  "files": [
+    "hero.svg",
+    "sticker-faces.zip",
+    "svg/face-happy.svg",
+    "svg/face-neutral.svg",
+    "svg/face-angry.svg",
+    "svg/face-frustrated.svg",
+    "svg/face-insulted.svg",
+    "svg/face-confused.svg",
+    "svg/face-alarmed.svg",
+    "svg/face-sad.svg",
+    "svg/face-anxious.svg",
+    "svg/face-overeager.svg",
+    "svg/face-overconfident.svg",
+    "svg/face-silly.svg",
+    "svg/face-surprised.svg",
+    "svg/face-sleepy.svg",
+    "svg/face-love.svg",
+    "svg/face-wink.svg",
+    "svg/face-proud.svg",
+    "svg/face-calm.svg",
+    "svg/face-curious.svg",
+    "svg/face-shy.svg",
+    "svg/face-bored.svg",
+    "svg/face-relieved.svg",
+    "svg/face-furious.svg",
+    "svg/face-crying.svg",
+    "svg/face-sick.svg",
+    "svg/face-embarrassed.svg",
+    "svg/face-scared.svg"
+  ],
+  "groups": [
+    {
+      "name": "Happy",
+      "faces": [
+        {
+          "name": "Happy",
+          "className": "face-happy",
+          "file": "svg/face-happy.svg"
+        },
+        {
+          "name": "Love",
+          "className": "face-love",
+          "file": "svg/face-love.svg"
+        },
+        {
+          "name": "Proud",
+          "className": "face-proud",
+          "file": "svg/face-proud.svg"
+        },
+        {
+          "name": "Silly",
+          "className": "face-silly",
+          "file": "svg/face-silly.svg"
+        },
+        {
+          "name": "Wink",
+          "className": "face-wink",
+          "file": "svg/face-wink.svg"
+        },
+        {
+          "name": "Calm",
+          "className": "face-calm",
+          "file": "svg/face-calm.svg"
+        },
+        {
+          "name": "Relieved",
+          "className": "face-relieved",
+          "file": "svg/face-relieved.svg"
+        }
+      ]
+    },
+    {
+      "name": "Down",
+      "faces": [
+        {
+          "name": "Sad",
+          "className": "face-sad",
+          "file": "svg/face-sad.svg"
+        },
+        {
+          "name": "Crying",
+          "className": "face-crying",
+          "file": "svg/face-crying.svg"
+        },
+        {
+          "name": "Bored",
+          "className": "face-bored",
+          "file": "svg/face-bored.svg"
+        },
+        {
+          "name": "Sleepy",
+          "className": "face-sleepy",
+          "file": "svg/face-sleepy.svg"
+        },
+        {
+          "name": "Sick",
+          "className": "face-sick",
+          "file": "svg/face-sick.svg"
+        }
+      ]
+    },
+    {
+      "name": "Mad",
+      "faces": [
+        {
+          "name": "Angry",
+          "className": "face-angry",
+          "file": "svg/face-angry.svg"
+        },
+        {
+          "name": "Furious",
+          "className": "face-furious",
+          "file": "svg/face-furious.svg"
+        },
+        {
+          "name": "Frustrated",
+          "className": "face-frustrated",
+          "file": "svg/face-frustrated.svg"
+        },
+        {
+          "name": "Insulted",
+          "className": "face-insulted",
+          "file": "svg/face-insulted.svg"
+        }
+      ]
+    },
+    {
+      "name": "Worried",
+      "faces": [
+        {
+          "name": "Anxious",
+          "className": "face-anxious",
+          "file": "svg/face-anxious.svg"
+        },
+        {
+          "name": "Scared",
+          "className": "face-scared",
+          "file": "svg/face-scared.svg"
+        },
+        {
+          "name": "Alarmed",
+          "className": "face-alarmed",
+          "file": "svg/face-alarmed.svg"
+        },
+        {
+          "name": "Embarrassed",
+          "className": "face-embarrassed",
+          "file": "svg/face-embarrassed.svg"
+        },
+        {
+          "name": "Shy",
+          "className": "face-shy",
+          "file": "svg/face-shy.svg"
+        }
+      ]
+    },
+    {
+      "name": "Thinking",
+      "faces": [
+        {
+          "name": "Neutral",
+          "className": "face-neutral",
+          "file": "svg/face-neutral.svg"
+        },
+        {
+          "name": "Curious",
+          "className": "face-curious",
+          "file": "svg/face-curious.svg"
+        },
+        {
+          "name": "Confused",
+          "className": "face-confused",
+          "file": "svg/face-confused.svg"
+        },
+        {
+          "name": "Surprised",
+          "className": "face-surprised",
+          "file": "svg/face-surprised.svg"
+        },
+        {
+          "name": "Overeager",
+          "className": "face-overeager",
+          "file": "svg/face-overeager.svg"
+        },
+        {
+          "name": "Overconfident",
+          "className": "face-overconfident",
+          "file": "svg/face-overconfident.svg"
+        }
+      ]
+    }
+  ]
+}

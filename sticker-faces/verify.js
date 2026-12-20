@@ -12,4 +12,8 @@ const colors = files.map(f => fs.readFileSync(path.join(D, 'svg', f), 'utf8').ma
 if (new Set(colors).size !== 27) fail('duplicate colors');
 files.forEach(f => { if (!fs.readFileSync(path.join(D, 'svg', f), 'utf8').includes('xmlns="http://www.w3.org/2000/svg"')) fail(`no xmlns ${f}`); });
 for (const f of files) { const n = f.slice(5, -4); if (!css.includes(`url("svg/face-${n}.svg")`)) fail(`css missing ${n}`); }
+// goodie.json: every file it lists exists, and it covers everything shown on index.html
+const goodie = JSON.parse(fs.readFileSync(path.join(D, 'goodie.json'), 'utf8'));
+for (const f of goodie.files) if (!fs.existsSync(path.join(D, f))) fail(`goodie.json lists missing ${f}`);
+if (goodie.groups.flatMap(g => g.faces).length !== 27) fail('goodie.json faces');
 if (!process.exitCode) console.log('PASS', files.length, 'faces');

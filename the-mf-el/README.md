@@ -47,6 +47,6 @@ node build.js
 node verify.js
 ```
 
-`build.js` writes `fonts/`, `m4-segment.css`, `hero.svg`, `index.html` and the zip. `verify.js` reads the font back and checks its tables, checksums, character map and outlines.
+`build.js` writes `fonts/`, `m4-segment.css`, `hero.svg`, `slice-map.svg`, `index.html`, `goodie.json` (the page as data, read by other sites that show this font) and the zip. `verify.js` reads the font back and checks its tables, checksums, character map and outlines.
 
 Not affiliated with SEPTA.
