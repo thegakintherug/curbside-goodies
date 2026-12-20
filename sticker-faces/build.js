@@ -1,4 +1,4 @@
-// Builds the sticker face set: svg/*.svg, faces-sprite.svg, faces.css, hero.svg, index.html
+// Builds the sticker face set: svg/*.svg, faces-sprite.svg, faces.css, hero.svg, index.html, goodie.json
 const fs = require('fs');
 const path = require('path');
 const OUT = __dirname;
@@ -206,5 +206,21 @@ fs.writeFileSync(path.join(OUT, 'sticker-faces.zip'), zip([
   ...zipList.map(f => ['sticker-faces/' + f, fs.readFileSync(path.join(OUT, f))]),
   ['sticker-faces/LICENSE', fs.readFileSync(path.join(OUT, '..', 'LICENSE'))],
 ]));
+
+// --- goodie.json: the same page as data, for sites that show this goodie themselves ---
+fs.writeFileSync(path.join(OUT, 'goodie.json'), JSON.stringify({
+  slug: 'sticker-faces',
+  name: 'Sticker faces',
+  summary: `${names.length} mood stickers as SVGs, a sprite, and CSS classes.`,
+  intro: `${names.length} flat, colorful smiley stickers, one per mood.`,
+  hero: { file: 'hero.svg', width: 1600, height: 640, alt: 'A sheet of scattered smiley stickers in many sizes' },
+  zip: 'sticker-faces.zip',
+  usage: `<link rel="stylesheet" href="faces.css">
+<i class="face face-happy" role="img" aria-label="Happy"></i>          <!-- 1em, sizes: face-sm/md/lg/xl -->
+<svg width="48" height="48"><use href="faces-sprite.svg#face-happy"/></svg>  <!-- sprite -->
+<img src="svg/face-happy.svg" alt="Happy" width="48">                   <!-- single file -->`,
+  files: ['hero.svg', 'sticker-faces.zip', ...names.map(n => `svg/face-${n}.svg`)],
+  groups: Object.entries(GROUPS).map(([name, list]) => ({ name, faces: list.map(n => ({ name: title(n), className: `face-${n}`, file: `svg/face-${n}.svg` })) })),
+}, null, 2) + '\n');
 
 console.log(`built ${names.length} faces`);

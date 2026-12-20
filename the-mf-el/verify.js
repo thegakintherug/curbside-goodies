@@ -48,4 +48,8 @@ for (let i = 0; i < wn; i++) {
   const raw = comp < orig ? zlib.inflateSync(woff.subarray(off, off + comp)) : woff.subarray(off, off + comp);
   if (!T[tag] || Buffer.compare(raw, T[tag]) !== 0) fail(`woff table ${tag} differs`);
 }
+// goodie.json: every file it lists exists, and it covers everything shown on index.html
+const goodie = JSON.parse(fs.readFileSync(path.join(D, 'goodie.json'), 'utf8'));
+for (const f of goodie.files) if (!fs.existsSync(path.join(D, f))) fail(`goodie.json lists missing ${f}`);
+if (goodie.groups.flatMap(g => g.characters).length !== chars.filter(c => c !== ' ' && c !== '█').length) fail('goodie.json characters');
 if (!process.exitCode) console.log('PASS', chars.length, 'glyphs,', numGlyphs, 'in font');

@@ -1,0 +1,386 @@
+{
+  "slug": "the-mf-el",
+  "name": "The MF El",
+  "summary": "M4 Segment, a font after the Market-Frankford Line car signs: TTF, WOFF, and CSS for a lit sign panel.",
+  "intro": "M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module. The M4 display is 18 blocks.",
+  "wip": "28 of 53 characters are confirmed against a real sign. The rest are best guesses and may change.",
+  "disclaimer": "Not affiliated with SEPTA.",
+  "hero": {
+    "file": "hero.svg",
+    "width": 1600,
+    "height": 398,
+    "alt": "A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters"
+  },
+  "zip": "m4-segment.zip",
+  "usage": "<link rel=\"stylesheet\" href=\"m4-segment.css\">\n<p class=\"m4-segment\">NEXT: 13TH ST</p>                    <!-- just the font -->\n\n<span class=\"m4-sign\">                          <!-- a lit sign panel -->\n  <span class=\"unlit\" aria-hidden=\"true\">█████████████</span>  <!-- one █ per character -->\n  <span class=\"lit\">NEXT: 13TH ST</span>\n</span>",
+  "usageNote": "Capitals only; lowercase types the same letters. The font is monospaced, so the `█` character (the whole module, every slice lit) lines up under any text and shows the dark slices like the real sign.",
+  "files": [
+    "hero.svg",
+    "m4-segment.zip",
+    "m4-segment.css",
+    "slice-map.svg",
+    "fonts/M4Segment-Regular.ttf",
+    "fonts/M4Segment-Regular.woff"
+  ],
+  "css": "m4-segment.css",
+  "sample": "ALL STOPS-FRANKFRD",
+  "groups": [
+    {
+      "name": "Letters",
+      "characters": [
+        {
+          "char": "A",
+          "label": "A",
+          "code": "U+0041",
+          "status": "seen"
+        },
+        {
+          "char": "B",
+          "label": "B",
+          "code": "U+0042",
+          "status": "seen"
+        },
+        {
+          "char": "C",
+          "label": "C",
+          "code": "U+0043",
+          "status": "unseen"
+        },
+        {
+          "char": "D",
+          "label": "D",
+          "code": "U+0044",
+          "status": "seen"
+        },
+        {
+          "char": "E",
+          "label": "E",
+          "code": "U+0045",
+          "status": "seen"
+        },
+        {
+          "char": "F",
+          "label": "F",
+          "code": "U+0046",
+          "status": "seen"
+        },
+        {
+          "char": "G",
+          "label": "G",
+          "code": "U+0047",
+          "status": "look",
+          "note": "Bar stops halfway. Where exactly does it end?"
+        },
+        {
+          "char": "H",
+          "label": "H",
+          "code": "U+0048",
+          "status": "seen"
+        },
+        {
+          "char": "I",
+          "label": "I",
+          "code": "U+0049",
+          "status": "seen"
+        },
+        {
+          "char": "J",
+          "label": "J",
+          "code": "U+004A",
+          "status": "unseen"
+        },
+        {
+          "char": "K",
+          "label": "K",
+          "code": "U+004B",
+          "status": "seen"
+        },
+        {
+          "char": "L",
+          "label": "L",
+          "code": "U+004C",
+          "status": "seen"
+        },
+        {
+          "char": "M",
+          "label": "M",
+          "code": "U+004D",
+          "status": "seen"
+        },
+        {
+          "char": "N",
+          "label": "N",
+          "code": "U+004E",
+          "status": "seen"
+        },
+        {
+          "char": "O",
+          "label": "O",
+          "code": "U+004F",
+          "status": "seen"
+        },
+        {
+          "char": "P",
+          "label": "P",
+          "code": "U+0050",
+          "status": "seen"
+        },
+        {
+          "char": "Q",
+          "label": "Q",
+          "code": "U+0051",
+          "status": "look",
+          "note": "Tail shape is a guess"
+        },
+        {
+          "char": "R",
+          "label": "R",
+          "code": "U+0052",
+          "status": "seen"
+        },
+        {
+          "char": "S",
+          "label": "S",
+          "code": "U+0053",
+          "status": "seen"
+        },
+        {
+          "char": "T",
+          "label": "T",
+          "code": "U+0054",
+          "status": "seen"
+        },
+        {
+          "char": "U",
+          "label": "U",
+          "code": "U+0055",
+          "status": "seen"
+        },
+        {
+          "char": "V",
+          "label": "V",
+          "code": "U+0056",
+          "status": "look",
+          "note": "Uses the unconfirmed steep cut"
+        },
+        {
+          "char": "W",
+          "label": "W",
+          "code": "U+0057",
+          "status": "look",
+          "note": "Drawn as the M flipped"
+        },
+        {
+          "char": "X",
+          "label": "X",
+          "code": "U+0058",
+          "status": "seen"
+        },
+        {
+          "char": "Y",
+          "label": "Y",
+          "code": "U+0059",
+          "status": "look",
+          "note": "Fits a blurry photo, needs a sharp one"
+        },
+        {
+          "char": "Z",
+          "label": "Z",
+          "code": "U+005A",
+          "status": "look",
+          "note": "Uses the unconfirmed steep cut"
+        }
+      ]
+    },
+    {
+      "name": "Digits",
+      "characters": [
+        {
+          "char": "0",
+          "label": "0",
+          "code": "U+0030",
+          "status": "seen"
+        },
+        {
+          "char": "1",
+          "label": "1",
+          "code": "U+0031",
+          "status": "seen"
+        },
+        {
+          "char": "2",
+          "label": "2",
+          "code": "U+0032",
+          "status": "unseen"
+        },
+        {
+          "char": "3",
+          "label": "3",
+          "code": "U+0033",
+          "status": "seen"
+        },
+        {
+          "char": "4",
+          "label": "4",
+          "code": "U+0034",
+          "status": "seen"
+        },
+        {
+          "char": "5",
+          "label": "5",
+          "code": "U+0035",
+          "status": "seen"
+        },
+        {
+          "char": "6",
+          "label": "6",
+          "code": "U+0036",
+          "status": "seen"
+        },
+        {
+          "char": "7",
+          "label": "7",
+          "code": "U+0037",
+          "status": "look",
+          "note": "Uses the unconfirmed steep cut"
+        },
+        {
+          "char": "8",
+          "label": "8",
+          "code": "U+0038",
+          "status": "seen"
+        },
+        {
+          "char": "9",
+          "label": "9",
+          "code": "U+0039",
+          "status": "seen"
+        }
+      ]
+    },
+    {
+      "name": "Punctuation",
+      "characters": [
+        {
+          "char": "-",
+          "label": "hyphen",
+          "code": "U+002D",
+          "status": "seen"
+        },
+        {
+          "char": ".",
+          "label": "period",
+          "code": "U+002E",
+          "status": "unseen"
+        },
+        {
+          "char": ",",
+          "label": "comma",
+          "code": "U+002C",
+          "status": "look",
+          "note": "Tail curves at the corner"
+        },
+        {
+          "char": ":",
+          "label": "colon",
+          "code": "U+003A",
+          "status": "seen"
+        },
+        {
+          "char": ";",
+          "label": "semicolon",
+          "code": "U+003B",
+          "status": "look",
+          "note": "Tail curves at the corner"
+        },
+        {
+          "char": "'",
+          "label": "quote",
+          "code": "U+0027",
+          "status": "unseen"
+        },
+        {
+          "char": "\"",
+          "label": "double quote",
+          "code": "U+0022",
+          "status": "unseen"
+        },
+        {
+          "char": "!",
+          "label": "exclamation",
+          "code": "U+0021",
+          "status": "unseen"
+        },
+        {
+          "char": "?",
+          "label": "question",
+          "code": "U+003F",
+          "status": "look",
+          "note": "Hook shape is a guess"
+        },
+        {
+          "char": "/",
+          "label": "slash",
+          "code": "U+002F",
+          "status": "look",
+          "note": "Uses the unconfirmed steep cut"
+        },
+        {
+          "char": "\\",
+          "label": "backslash",
+          "code": "U+005C",
+          "status": "look",
+          "note": "Uses the unconfirmed steep cut"
+        },
+        {
+          "char": "(",
+          "label": "paren left",
+          "code": "U+0028",
+          "status": "look",
+          "note": "Close to a C"
+        },
+        {
+          "char": ")",
+          "label": "paren right",
+          "code": "U+0029",
+          "status": "look",
+          "note": "Close to a backwards C"
+        },
+        {
+          "char": "+",
+          "label": "plus",
+          "code": "U+002B",
+          "status": "unseen"
+        },
+        {
+          "char": "=",
+          "label": "equals",
+          "code": "U+003D",
+          "status": "unseen"
+        },
+        {
+          "char": "_",
+          "label": "underscore",
+          "code": "U+005F",
+          "status": "unseen"
+        },
+        {
+          "char": "·",
+          "label": "middle dot",
+          "code": "U+00B7",
+          "status": "unseen"
+        }
+      ]
+    }
+  ],
+  "sliceMap": {
+    "file": "slice-map.svg",
+    "width": 176,
+    "height": 280,
+    "alt": "The sign module's slices: one quadrant, mirrored four ways"
+  },
+  "how": [
+    "Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z, 7 and slashes; a vertical cut down the center, top to bottom, ends the G's bar. No photo confirms the steep or center cuts yet. The outer corners are rounded.",
+    "A glyph is just a list of lit slices. To change the cuts or a letter, edit `slices.js` or `glyphs.js` and run `node build.js`."
+  ]
+}

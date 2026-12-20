@@ -1,4 +1,4 @@
-// Builds M4 Segment: fonts/*.ttf + .woff, m4-segment.css, hero.svg, index.html, m4-segment.zip
+// Builds M4 Segment: fonts/*.ttf + .woff, m4-segment.css, hero.svg, slice-map.svg, index.html, goodie.json, m4-segment.zip
 const fs = require('fs');
 const path = require('path');
 const { build, outline, svgPath, ADV, CAP } = require('./font');
@@ -71,6 +71,8 @@ ${R.map(r => poly(r.poly, r.quad === 'tl' ? '#4a4720' : OFF, '#8f8a4a')).join(''
 <path d="M${pad + 1.5 * s} ${pad}V${pad + 5 * s}M${pad} ${pad + 2.5 * s}H${pad + 3 * s}" stroke="#9fd8ff" stroke-width="1.5" stroke-dasharray="5 4"/>
 </svg>`;
 }
+
+fs.writeFileSync(path.join(OUT, 'slice-map.svg'), sliceMap() + '\n');
 
 // --- index.html: the catalog ---
 const chars = Object.keys(GLYPHS).filter(c => c !== ' ' && c !== '█');
@@ -184,5 +186,35 @@ fs.writeFileSync(path.join(OUT, 'm4-segment.zip'), zip([
   ...zipList.map(f => ['m4-segment/' + f, fs.readFileSync(path.join(OUT, f))]),
   ['m4-segment/LICENSE', fs.readFileSync(path.join(OUT, '..', 'LICENSE'))],
 ]));
+
+// --- goodie.json: the same page as data, for sites that show this goodie themselves ---
+const HERO = hero().match(/viewBox="0 0 (\d+) (\d+)"/), MAP = sliceMap().match(/viewBox="0 0 (\d+) (\d+)"/);
+fs.writeFileSync(path.join(OUT, 'goodie.json'), JSON.stringify({
+  slug: 'the-mf-el',
+  name: 'The MF El',
+  summary: 'M4 Segment, a font after the Market-Frankford Line car signs: TTF, WOFF, and CSS for a lit sign panel.',
+  intro: 'M4 Segment, a free font after the yellow segment signs inside Market-Frankford Line cars. Every letter lights slices of one 3×5 module. The M4 display is 18 blocks.',
+  wip: `${count('seen')} of ${chars.length} characters are confirmed against a real sign. The rest are best guesses and may change.`,
+  disclaimer: 'Not affiliated with SEPTA.',
+  hero: { file: 'hero.svg', width: +HERO[1], height: +HERO[2], alt: 'A dark sign panel reading ALL STOPS-FRANKFRD and NEXT: 13TH ST in yellow segment letters' },
+  zip: 'm4-segment.zip',
+  usage: `<link rel="stylesheet" href="m4-segment.css">
+<p class="m4-segment">NEXT: 13TH ST</p>                    <!-- just the font -->
+
+<span class="m4-sign">                          <!-- a lit sign panel -->
+  <span class="unlit" aria-hidden="true">█████████████</span>  <!-- one █ per character -->
+  <span class="lit">NEXT: 13TH ST</span>
+</span>`,
+  usageNote: 'Capitals only; lowercase types the same letters. The font is monospaced, so the `█` character (the whole module, every slice lit) lines up under any text and shows the dark slices like the real sign.',
+  files: ['hero.svg', 'm4-segment.zip', 'm4-segment.css', 'slice-map.svg', 'fonts/M4Segment-Regular.ttf', 'fonts/M4Segment-Regular.woff'],
+  css: 'm4-segment.css',
+  sample: 'ALL STOPS-FRANKFRD',
+  groups: Object.entries(groups).map(([name, list]) => ({ name, characters: list.map(ch => ({ char: ch, label: label(ch), code: `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`, status: status(ch), ...(LOOK[ch] ? { note: LOOK[ch] } : {}) })) })),
+  sliceMap: { file: 'slice-map.svg', width: +MAP[1], height: +MAP[2], alt: "The sign module's slices: one quadrant, mirrored four ways" },
+  how: [
+    "Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z, 7 and slashes; a vertical cut down the center, top to bottom, ends the G's bar. No photo confirms the steep or center cuts yet. The outer corners are rounded.",
+    'A glyph is just a list of lit slices. To change the cuts or a letter, edit `slices.js` or `glyphs.js` and run `node build.js`.',
+  ],
+}, null, 2) + '\n');
 
 console.log(`built ${Object.keys(GLYPHS).length} glyphs: ttf ${ttf.length} B, woff ${woff.length} B`);

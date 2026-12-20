@@ -48,4 +48,4 @@ node build.js
 node verify.js
 ```
 
-`build.js` writes `svg/`, `faces-sprite.svg`, `faces.css`, and `index.html`. `verify.js` checks counts, unique colors, and that every file is valid standalone SVG.
+`build.js` writes `svg/`, `faces-sprite.svg`, `faces.css`, `index.html`, and `goodie.json` (the page as data, read by other sites that show this set). `verify.js` checks counts, unique colors, and that every file is valid standalone SVG.
