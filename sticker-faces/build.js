@@ -52,6 +52,12 @@ const FACES = {
   sick: ['#b8c94a', `<path d="M26 37 L42 33 M74 37 L58 33" ${S}/><path d="M27 45 H45 M55 45 H73" ${S}/><path d="M29 45 Q36 52 43 45 Z M57 45 Q64 52 71 45 Z" fill="#111" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 58 L8 50 M23 73 L10 67 M77 58 L92 50 M77 73 L90 67" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><path d="M23 56 Q50 49 77 56 V73 Q50 88 23 73 Z" fill="#e6f4ff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M28 62 Q50 57 72 62 M28 68 Q50 65 72 68 M28 74 Q50 74 72 74" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>`],
   embarrassed: ['#ff4f79', `<path d="M26 32 L42 28 M74 32 L58 28" ${S}/>`+eye(36,43,4)+eye(64,43,4)+`<path d="M20 55 L24 61 M26 54 L30 60 M70 54 L74 60 M76 55 L80 61" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><path d="M33 64 H67 Q67 77 50 77 Q33 77 33 64 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M33.5 68 H66.5" stroke="#111" stroke-width="2.5"/>`+drop(80,20)],
   scared: ['#d9d4ff', `<path d="M26 30 L42 24 M74 30 L58 24" ${S}/>`+bigEye(35,43,8.5,2.2)+bigEye(65,43,8.5,2.2)+`<path d="M34 63 H66 Q71 63 71 69.5 Q71 76 66 76 H34 Q29 76 29 69.5 Q29 63 34 63 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M29.5 69.5 H70.5 M40 63 V76 M50 63 V76 M60 63 V76" stroke="#111" stroke-width="2.5"/><path d="M15 44 Q12 50 15 56 M85 44 Q88 50 85 56" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>`],
+
+  excited: ['#cf5cff', star(34,38,15,6.8)+star(66,38,15,6.8)+`<path d="M26 58 H74 Q72 84 50 84 Q28 84 26 58 Z" fill="#111" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M30 60 H70 L68 66 H32 Z" fill="#fff"/><ellipse cx="50" cy="77" rx="10" ry="4.5" fill="#ff9db0"/>`],
+  inspired: ['#c9f03a', `<path d="M18 48 Q26 40 35 45" ${S}/>`+bigEye(28,60,8,3.4,3,-3)+bigEye(58,60,8,3.4,3,-3)+`<path d="M30 77 Q44 88 58 76" ${S}/><path d="M46.6 29.3 L42.7 30 M48.5 18.5 L45.1 16.5 M56.9 11.5 L55.6 7.7 M67.9 11.5 L69.2 7.7 M76.3 18.5 L79.7 16.5 M78.2 29.3 L82.1 30" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><g transform="translate(58 45) rotate(14)"><path d="M-4.8 -6.2 Q-4.8 -9.4 -7.6 -11.8 A10.4 10.4 0 1 1 7.6 -11.8 Q4.8 -9.4 4.8 -6.2 Z" fill="#fff36b" stroke="#111" stroke-width="3.8" stroke-linejoin="round"/><path d="M-9.5 3 Q0 -2 9.5 3" ${S}/></g>`],
+  grateful: ['#ffbd7a', `<path d="M27 39 Q36 29 45 39 M55 39 Q64 29 73 39" ${S}/><path d="M35 48 Q50 60 65 48" ${S}/><path d="M50 60 Q43 59 42 67 L40 76 L32 83 L39 92 Q45 91 50 85 Q55 91 61 92 L68 83 L60 76 L58 67 Q57 59 50 60 Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 61 V84" stroke="#111" stroke-width="3" stroke-linecap="round"/>`+blush(0.6)],
+  nostalgic: ['#c98a62', `<g transform="translate(11 1) rotate(-5 50 36)"><path d="M26 25 L40 20 M74 25 L60 20" ${S}/><path d="M28 33 Q36 40 44 33 M56 33 Q64 40 72 33" ${S}/><path d="M43 48 Q53 58 64 48" ${S}/></g><g transform="translate(34.5 71.5) rotate(12)"><g fill="#8a5530" stroke="#111" stroke-width="3.5"><circle cx="-13.5" cy="-11.5" r="6.5"/><circle cx="13.5" cy="-11.5" r="6.5"/><ellipse cx="0" cy="1" rx="18" ry="16"/></g><ellipse cx="0" cy="7" rx="8" ry="6.5" fill="#f4dcb4"/><circle cx="-7.5" cy="-2" r="2.6" fill="#111"/><circle cx="7.5" cy="-2" r="2.6" fill="#111"/><ellipse cx="0" cy="4.5" rx="3.6" ry="2.6" fill="#111"/></g>`],
+  lonely: ['#5f93a3', `<path d="M23 38 L40 31 M77 38 L60 31" ${S}/>`+bigEye(34,50,9,4,-3,3)+bigEye(66,50,9,4,-3,3)+`<path d="M42 77 Q50 70 58 77" ${S}/>`],
 };
 
 const title = n => n[0].toUpperCase() + n.slice(1);
@@ -80,11 +86,11 @@ fs.writeFileSync(path.join(OUT, 'faces.css'),
 ` + names.map(n => `.face-${n} { background-image:url("svg/face-${n}.svg"); }`).join('\n') + '\n');
 
 const GROUPS = {
-  Happy: ['happy', 'love', 'proud', 'silly', 'wink', 'calm', 'relieved'],
-  Down: ['sad', 'crying', 'bored', 'sleepy', 'sick'],
+  Happy: ['happy', 'love', 'proud', 'silly', 'wink', 'calm', 'relieved', 'excited', 'grateful'],
+  Down: ['sad', 'crying', 'bored', 'sleepy', 'sick', 'lonely'],
   Mad: ['angry', 'furious', 'frustrated', 'insulted'],
   Worried: ['anxious', 'scared', 'alarmed', 'embarrassed', 'shy'],
-  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident'],
+  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic'],
 };
 { const all = Object.values(GROUPS).flat();
   if (all.length !== names.length || new Set(all).size !== all.length || !names.every(n => all.includes(n))) throw new Error('every face must be in exactly one group'); }
@@ -97,7 +103,7 @@ const section = g => `<h2>${g}</h2><div class="grid">` + GROUPS[g].map(n =>
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sticker faces</title>
-<meta name="claude:search" content="A catalog of 27 flat, colorful smiley-face stickers drawn as SVG icons, one per mood, from happy and angry to sleepy, sick and scared. Each card shows the face large, its CSS class name and three small sizes. It works like an emoji or icon set reference sheet.">
+<meta name="claude:search" content="A catalog of ${names.length} flat, colorful smiley-face stickers drawn as SVG icons, one per mood, from happy and angry to sleepy, sick and scared. Each card shows the face large, its CSS class name and three small sizes. It works like an emoji or icon set reference sheet.">
 <link rel="stylesheet" href="faces.css">
 <style>
 body{margin:0;background:#f4f2ec;color:#1b1b1b;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
