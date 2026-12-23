@@ -1,6 +1,6 @@
 # sticker-faces
 
-34 flat, colorful smiley faces, one per mood. Each face is a colored circle with bold black features, drawn on a 100×100 grid.
+37 flat, colorful smiley faces, one per mood. Each face is a colored circle with bold black features, drawn on a 100×100 grid.
 
 ![A sheet of scattered sticker faces in many sizes](hero.svg)
 
@@ -11,10 +11,10 @@ See the [full catalog](https://thegakintherug.github.io/curbside-goodies/sticker
 | Group | Faces |
 |---|---|
 | Happy | happy, love, proud, silly, wink, calm, relieved, excited, grateful |
-| Down | sad, crying, bored, sleepy, sick, lonely |
+| Down | sad, crying, bored, sleepy, sick, lonely, tired |
 | Mad | angry, furious, frustrated, insulted, annoyed |
-| Worried | anxious, scared, alarmed, embarrassed, shy |
-| Thinking | neutral, curious, confused, surprised, overeager, overconfident, inspired, nostalgic, sarcastic |
+| Worried | anxious, scared, alarmed, embarrassed, shy, stressed |
+| Thinking | neutral, curious, confused, surprised, overeager, overconfident, inspired, nostalgic, sarcastic, wired |
 
 ## Use
 

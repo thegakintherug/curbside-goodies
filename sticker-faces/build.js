@@ -63,6 +63,9 @@ const FACES = {
 
   annoyed: ['#ff7457', `<g transform="rotate(7 55 50)">`+halfEye(41,40,-5)+halfEye(71,40,-5)+`<path d="M49 67 Q59 60 69 66" ${S}/></g>`],
   sarcastic: ['#b8739f', `<path d="M24 37 H43 M56 29 Q66 19 76 28" ${S}/>`+eye(35,46,4)+eye(65,44,4.5)+`<path d="M34 69 Q54 74 70 59" ${S}/>`],
+  stressed: ['#a83c52', `<path d="M25 33 L43 27 M75 33 L57 27" ${S}/><path d="M27 46 Q36 38 45 46 M55 46 Q64 38 73 46" ${S}/><path d="M33 62 H67 Q72 62 72 69 Q72 76 67 76 H33 Q28 76 28 69 Q28 62 33 62 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M28.5 69 H71.5 M39 62 V76 M50 62 V76 M61 62 V76" stroke="#111" stroke-width="2.5"/>`+drop(15,22)],
+  tired: ['#9c8aa5', `<path d="M23 39 Q33 31 45 34 M77 39 Q67 31 55 34" ${S}/>`+halfEye(35,46,0,9,3.4)+halfEye(65,46,0,9,3.4)+`<path d="M26 59 Q35 65 44 59 M56 59 Q65 65 74 59" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round"/><path d="M42 77 Q50 70 58 77 Q50 81 42 77 Z" fill="#111" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>`],
+  wired: ['#00f59b', `<circle cx="33" cy="47" r="11" fill="#ffe3e6" stroke="#111" stroke-width="3.5"/><circle cx="33" cy="47" r="2.2" fill="#111"/><circle cx="67" cy="47" r="11" fill="#ffe3e6" stroke="#111" stroke-width="3.5"/><circle cx="67" cy="47" r="2.2" fill="#111"/><path d="M57.5 53 A11 11 0 0 0 76.5 53 Z" fill="#00f59b" stroke="#00f59b" stroke-width="4.5" stroke-linejoin="round"/><path d="M56 53 Q67 49 78 53" ${S}/><path d="M24 63 Q33 67.5 42 63 M58 63 Q67 67.5 76 63" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round"/><path d="M28 74 Q54 83 75 65 M75 61.5 V68.5" ${S}/>`],
 };
 
 const title = n => n[0].toUpperCase() + n.slice(1);
@@ -92,10 +95,10 @@ fs.writeFileSync(path.join(OUT, 'faces.css'),
 
 const GROUPS = {
   Happy: ['happy', 'love', 'proud', 'silly', 'wink', 'calm', 'relieved', 'excited', 'grateful'],
-  Down: ['sad', 'crying', 'bored', 'sleepy', 'sick', 'lonely'],
+  Down: ['sad', 'crying', 'bored', 'sleepy', 'sick', 'lonely', 'tired'],
   Mad: ['angry', 'furious', 'frustrated', 'insulted', 'annoyed'],
-  Worried: ['anxious', 'scared', 'alarmed', 'embarrassed', 'shy'],
-  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic', 'sarcastic'],
+  Worried: ['anxious', 'scared', 'alarmed', 'embarrassed', 'shy', 'stressed'],
+  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic', 'sarcastic', 'wired'],
 };
 { const all = Object.values(GROUPS).flat();
   if (all.length !== names.length || new Set(all).size !== all.length || !names.every(n => all.includes(n))) throw new Error('every face must be in exactly one group'); }
