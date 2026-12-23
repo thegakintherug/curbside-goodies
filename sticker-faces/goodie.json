@@ -1,8 +1,8 @@
 {
   "slug": "sticker-faces",
   "name": "Sticker faces",
-  "summary": "34 mood stickers as SVGs, a sprite, and CSS classes.",
-  "intro": "34 flat, colorful smiley stickers, one per mood.",
+  "summary": "37 mood stickers as SVGs, a sprite, and CSS classes.",
+  "intro": "37 flat, colorful smiley stickers, one per mood.",
   "hero": {
     "file": "hero.svg",
     "width": 1600,
@@ -47,7 +47,10 @@
     "svg/face-nostalgic.svg",
     "svg/face-lonely.svg",
     "svg/face-annoyed.svg",
-    "svg/face-sarcastic.svg"
+    "svg/face-sarcastic.svg",
+    "svg/face-stressed.svg",
+    "svg/face-tired.svg",
+    "svg/face-wired.svg"
   ],
   "groups": [
     {
@@ -132,6 +135,11 @@
           "name": "Lonely",
           "className": "face-lonely",
           "file": "svg/face-lonely.svg"
+        },
+        {
+          "name": "Tired",
+          "className": "face-tired",
+          "file": "svg/face-tired.svg"
         }
       ]
     },
@@ -192,6 +200,11 @@
           "name": "Shy",
           "className": "face-shy",
           "file": "svg/face-shy.svg"
+        },
+        {
+          "name": "Stressed",
+          "className": "face-stressed",
+          "file": "svg/face-stressed.svg"
         }
       ]
     },
@@ -242,6 +255,11 @@
           "name": "Sarcastic",
           "className": "face-sarcastic",
           "file": "svg/face-sarcastic.svg"
+        },
+        {
+          "name": "Wired",
+          "className": "face-wired",
+          "file": "svg/face-wired.svg"
         }
       ]
     }
