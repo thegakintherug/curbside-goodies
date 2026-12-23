@@ -97,8 +97,8 @@ const GROUPS = {
   Happy: ['happy', 'love', 'proud', 'silly', 'wink', 'calm', 'relieved', 'excited', 'grateful'],
   Down: ['sad', 'crying', 'bored', 'sleepy', 'sick', 'lonely', 'tired'],
   Mad: ['angry', 'furious', 'frustrated', 'insulted', 'annoyed'],
-  Worried: ['anxious', 'scared', 'alarmed', 'embarrassed', 'shy', 'stressed'],
-  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic', 'sarcastic', 'wired'],
+  Worried: ['anxious', 'scared', 'alarmed', 'embarrassed', 'shy', 'stressed', 'wired'],
+  Thinking: ['neutral', 'curious', 'confused', 'surprised', 'overeager', 'overconfident', 'inspired', 'nostalgic', 'sarcastic'],
 };
 { const all = Object.values(GROUPS).flat();
   if (all.length !== names.length || new Set(all).size !== all.length || !names.every(n => all.includes(n))) throw new Error('every face must be in exactly one group'); }
