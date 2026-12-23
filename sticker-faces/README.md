@@ -13,8 +13,8 @@ See the [full catalog](https://thegakintherug.github.io/curbside-goodies/sticker
 | Happy | happy, love, proud, silly, wink, calm, relieved, excited, grateful |
 | Down | sad, crying, bored, sleepy, sick, lonely, tired |
 | Mad | angry, furious, frustrated, insulted, annoyed |
-| Worried | anxious, scared, alarmed, embarrassed, shy, stressed |
-| Thinking | neutral, curious, confused, surprised, overeager, overconfident, inspired, nostalgic, sarcastic, wired |
+| Worried | anxious, scared, alarmed, embarrassed, shy, stressed, wired |
+| Thinking | neutral, curious, confused, surprised, overeager, overconfident, inspired, nostalgic, sarcastic |
 
 ## Use
 

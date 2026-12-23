@@ -205,6 +205,11 @@
           "name": "Stressed",
           "className": "face-stressed",
           "file": "svg/face-stressed.svg"
+        },
+        {
+          "name": "Wired",
+          "className": "face-wired",
+          "file": "svg/face-wired.svg"
         }
       ]
     },
@@ -255,11 +260,6 @@
           "name": "Sarcastic",
           "className": "face-sarcastic",
           "file": "svg/face-sarcastic.svg"
-        },
-        {
-          "name": "Wired",
-          "className": "face-wired",
-          "file": "svg/face-wired.svg"
         }
       ]
     }
