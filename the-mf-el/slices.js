@@ -14,7 +14,7 @@ const QW = 1.5, QH = 2.5;
 const QCELLS = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]];
 
 // The quadrant's right edge (x = 1.5) is also a real cut: a vertical line down the middle of the
-// center column, top to bottom. The steep bands of V, Z and 7 use it. Not confirmed by a photo yet.
+// center column, top to bottom. The steep bands of V and Z use it. Not confirmed by a photo yet.
 const CUTS = [
   // an X through every cell
   ...QCELLS.flatMap(([c, r]) => [[c, r, c + 1, r + 1], [c + 1, r, c, r + 1]]),

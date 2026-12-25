@@ -45,7 +45,7 @@
           "label": "C",
           "code": "U+0043",
           "status": "look",
-          "note": "An O with the middle right slice out, from memory"
+          "note": "Closed or open side is a toss-up, needs a photo"
         },
         {
           "char": "D",
@@ -130,7 +130,7 @@
           "label": "Q",
           "code": "U+0051",
           "status": "look",
-          "note": "Tail shape is a guess"
+          "note": "Tail is a guess, drawn like the diagonal of the N"
         },
         {
           "char": "R",
@@ -242,7 +242,7 @@
           "label": "7",
           "code": "U+0037",
           "status": "look",
-          "note": "Uses the unconfirmed steep cut"
+          "note": "Bend is a guess, drawn like the arm of the K"
         },
         {
           "char": "8",
@@ -278,7 +278,7 @@
           "label": "comma",
           "code": "U+002C",
           "status": "look",
-          "note": "Tail curves at the corner"
+          "note": "Slanted tail is a guess"
         },
         {
           "char": ":",
@@ -291,7 +291,7 @@
           "label": "semicolon",
           "code": "U+003B",
           "status": "look",
-          "note": "Tail curves at the corner"
+          "note": "Slanted tail is a guess"
         },
         {
           "char": "'",
@@ -337,14 +337,14 @@
           "label": "paren left",
           "code": "U+0028",
           "status": "look",
-          "note": "Close to a C"
+          "note": "Slim with angled ends, so it does not read as a C"
         },
         {
           "char": ")",
           "label": "paren right",
           "code": "U+0029",
           "status": "look",
-          "note": "Close to a backwards C"
+          "note": "Slim with angled ends, like the left one"
         },
         {
           "char": "+",
@@ -380,7 +380,7 @@
     "alt": "The sign module's slices: one quadrant, mirrored four ways"
   },
   "how": [
-    "Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z, 7 and slashes; a vertical cut down the center, top to bottom, ends the G's bar. No photo confirms the steep or center cuts yet. The outer corners are rounded.",
+    "Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z and slashes; a vertical cut runs down the center, top to bottom. No photo confirms the steep or center cuts yet. The outer corners are rounded.",
     "A glyph is just a list of lit slices. To change the cuts or a letter, edit `slices.js` or `glyphs.js` and run `node build.js`."
   ]
 }
