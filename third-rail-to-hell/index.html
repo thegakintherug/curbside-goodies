@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third Rail to hELl: a blackletter sign font</title>
+<meta name="description" content="Third Rail to Hell, a free CC0 blackletter display font in blood red, cut from the slices of a subway sign module.">
+<link rel="stylesheet" href="third-rail-to-hell.css">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#151011;color:#efe6e4;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+h1{margin:0 0 4px;font-size:30px} h2{margin:40px 0 12px;font-size:20px}
+p{max-width:680px} .sub{color:#b9aba8;margin:0}
+.hero{display:block;width:100%;height:auto;margin:18px 0 8px;border-radius:16px}
+code{font:12px ui-monospace,Consolas,monospace;background:#2a2021;padding:1px 5px;border-radius:5px}
+nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 22px}
+nav span{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+a{color:#efe6e4}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #efe6e4;color:#efe6e4;font:600 14px/1 "Segoe UI",system-ui,sans-serif;text-decoration:none}
+.btn.main{background:#efe6e4;color:#151011} .btn:hover{background:#d3101c;border-color:#d3101c;color:#fff}
+:focus-visible{outline:3px solid #ff8d93;outline-offset:2px}
+.tester{background:#1e1718;border:1px solid #3a2c2d;border-radius:16px;padding:16px}
+.tester label{font-weight:600} .tester>label{display:block;margin-bottom:6px}
+.tester input[type=text]{width:100%;box-sizing:border-box;font:16px ui-monospace,Consolas,monospace;padding:10px 12px;border:1.5px solid #8d7c79;border-radius:10px;background:#151011;color:inherit}
+.tester input{accent-color:#d3101c}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:10px} .row label{display:inline-flex;gap:6px;align-items:center;font-weight:400}
+.stage{overflow-x:auto;margin-top:14px;padding:4px}
+#preview{font-size:64px}
+#preview button{all:unset;cursor:pointer} #preview button.hell-alt{font-feature-settings:"ss01"} #preview button:hover{color:#ff1f2b} #preview button:focus-visible{outline:3px solid #ff8d93}
+.hint{margin:8px 0 0;color:#b9aba8}
+.copy{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.copy .hell-sign{font-size:min(38px,7.2vw);justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px} .grid.two{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+figure{margin:0;background:#1e1718;border:1px solid #3a2c2d;border-radius:16px;padding:14px 10px;text-align:center}
+.pair{display:flex;justify-content:center;gap:8px;font-size:56px} .two .pair{font-size:48px}
+figcaption{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+pre{background:#1e1718;border:1px solid #3a2c2d;border-radius:12px;padding:12px 14px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #3a2c2d;color:#b9aba8;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+</style></head><body><div class="wrap">
+<nav><a href="../">← curbside-goodies</a><span><a class="btn" href="https://github.com/thegakintherug/curbside-goodies/tree/main/third-rail-to-hell">GitHub</a><a class="btn main" href="third-rail-to-hell.zip" download>Download font (.zip)</a></span></nav>
+<h1>Third Rail to hELl</h1><p class="sub">A blackletter font for a sign you shouldn't board under, cut from the same slices as M4 Segment, the Market-Frankford Line sign font. Capitals, two versions of every lowercase letter, numbers and punctuation, lit in blood red.</p>
+<img class="hero" src="hero.svg" width="1600" height="398" alt="A dark sign reading THIRD RAIL TO HELL in blood red blackletter. It flickers until only HELL is lit, then only EL, then goes dark.">
+
+<h2>Try it</h2>
+<div class="tester"><label for="t">Sign text</label><input id="t" type="text" value="Third Rail to hELl" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off">
+<div class="row"><label><input id="a" type="checkbox"> Alternate lowercase</label><label><input id="u" type="checkbox" checked> Show unlit slices</label><label>Size <input id="z" type="range" min="24" max="120" value="64"></label></div>
+<div class="stage"><span class="hell-sign" id="preview"><span class="unlit" aria-hidden="true"></span><span class="lit"></span></span></div>
+<p class="hint">Click a lowercase letter on the sign to swap just that one.</p></div>
+
+<h2>Last words</h2>
+<div class="copy"><span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit"> Abandon all hope </span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">Exact fare: 1 soul</span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit"> NEXT STOP: hELl  </span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">Mind the gap below</span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">JUDGE, JURY, VOID </span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">Quiz the conductor</span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">  Doors will not  </span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">open at Frankford </span></span>
+<span class="hell-sign"><span class="unlit" aria-hidden="true">██████████████████</span><span class="lit">THE EL IS BURNING!</span></span></div>
+
+<h2>Use</h2>
+<pre>&lt;link rel=&quot;stylesheet&quot; href=&quot;third-rail-to-hell.css&quot;&gt;
+&lt;p class=&quot;third-rail-to-hell&quot;&gt;Abandon all hope&lt;/p&gt;                      &lt;!-- just the font --&gt;
+&lt;p class=&quot;third-rail-to-hell&quot;&gt;Abandon &lt;span class=&quot;hell-alt&quot;&gt;all&lt;/span&gt; hope&lt;/p&gt;  &lt;!-- second version of some letters --&gt;
+
+&lt;span class=&quot;hell-sign&quot;&gt;                                      &lt;!-- a lit sign panel --&gt;
+  &lt;span class=&quot;unlit&quot; aria-hidden=&quot;true&quot;&gt;████&lt;/span&gt;          &lt;!-- one █ per character --&gt;
+  &lt;span class=&quot;lit&quot;&gt;h&lt;span class=&quot;hell-hot&quot;&gt;EL&lt;/span&gt;l&lt;/span&gt;
+&lt;/span&gt;</pre>
+<p>Every lowercase letter has a second version. In CSS it is <code>font-feature-settings: &quot;ss01&quot;</code>, on a whole line or a single letter; in design apps it is the stylistic set named Alternate lowercase. Apps without stylistic sets show the first version.</p>
+<p>The font is monospaced, so the <code>█</code> character (the whole module, every slice lit) lines up under any text and shows the dark slices behind it.</p>
+
+<h2>Capitals</h2><div class="grid"><figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">A</span></span></span><figcaption><b>A</b><code>U+0041</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">B</span></span></span><figcaption><b>B</b><code>U+0042</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">C</span></span></span><figcaption><b>C</b><code>U+0043</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">D</span></span></span><figcaption><b>D</b><code>U+0044</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">E</span></span></span><figcaption><b>E</b><code>U+0045</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">F</span></span></span><figcaption><b>F</b><code>U+0046</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">G</span></span></span><figcaption><b>G</b><code>U+0047</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">H</span></span></span><figcaption><b>H</b><code>U+0048</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">I</span></span></span><figcaption><b>I</b><code>U+0049</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">J</span></span></span><figcaption><b>J</b><code>U+004A</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">K</span></span></span><figcaption><b>K</b><code>U+004B</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">L</span></span></span><figcaption><b>L</b><code>U+004C</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">M</span></span></span><figcaption><b>M</b><code>U+004D</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">N</span></span></span><figcaption><b>N</b><code>U+004E</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">O</span></span></span><figcaption><b>O</b><code>U+004F</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">P</span></span></span><figcaption><b>P</b><code>U+0050</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">Q</span></span></span><figcaption><b>Q</b><code>U+0051</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">R</span></span></span><figcaption><b>R</b><code>U+0052</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">S</span></span></span><figcaption><b>S</b><code>U+0053</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">T</span></span></span><figcaption><b>T</b><code>U+0054</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">U</span></span></span><figcaption><b>U</b><code>U+0055</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">V</span></span></span><figcaption><b>V</b><code>U+0056</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">W</span></span></span><figcaption><b>W</b><code>U+0057</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">X</span></span></span><figcaption><b>X</b><code>U+0058</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">Y</span></span></span><figcaption><b>Y</b><code>U+0059</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">Z</span></span></span><figcaption><b>Z</b><code>U+005A</code></figcaption></figure></div>
+<h2>Lowercase</h2><p>The regular letter, then its alternate.</p><div class="grid two"><figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">a</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">a</span></span></span><figcaption><b>a</b><code>U+0061</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">b</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">b</span></span></span><figcaption><b>b</b><code>U+0062</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">c</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">c</span></span></span><figcaption><b>c</b><code>U+0063</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">d</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">d</span></span></span><figcaption><b>d</b><code>U+0064</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">e</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">e</span></span></span><figcaption><b>e</b><code>U+0065</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">f</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">f</span></span></span><figcaption><b>f</b><code>U+0066</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">g</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">g</span></span></span><figcaption><b>g</b><code>U+0067</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">h</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">h</span></span></span><figcaption><b>h</b><code>U+0068</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">i</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">i</span></span></span><figcaption><b>i</b><code>U+0069</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">j</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">j</span></span></span><figcaption><b>j</b><code>U+006A</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">k</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">k</span></span></span><figcaption><b>k</b><code>U+006B</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">l</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">l</span></span></span><figcaption><b>l</b><code>U+006C</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">m</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">m</span></span></span><figcaption><b>m</b><code>U+006D</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">n</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">n</span></span></span><figcaption><b>n</b><code>U+006E</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">o</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">o</span></span></span><figcaption><b>o</b><code>U+006F</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">p</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">p</span></span></span><figcaption><b>p</b><code>U+0070</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">q</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">q</span></span></span><figcaption><b>q</b><code>U+0071</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">r</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">r</span></span></span><figcaption><b>r</b><code>U+0072</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">s</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">s</span></span></span><figcaption><b>s</b><code>U+0073</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">t</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">t</span></span></span><figcaption><b>t</b><code>U+0074</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">u</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">u</span></span></span><figcaption><b>u</b><code>U+0075</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">v</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">v</span></span></span><figcaption><b>v</b><code>U+0076</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">w</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">w</span></span></span><figcaption><b>w</b><code>U+0077</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">x</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">x</span></span></span><figcaption><b>x</b><code>U+0078</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">y</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">y</span></span></span><figcaption><b>y</b><code>U+0079</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">z</span></span><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit hell-alt">z</span></span></span><figcaption><b>z</b><code>U+007A</code></figcaption></figure></div>
+<h2>Numbers</h2><div class="grid"><figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">0</span></span></span><figcaption><b>0</b><code>U+0030</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">1</span></span></span><figcaption><b>1</b><code>U+0031</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">2</span></span></span><figcaption><b>2</b><code>U+0032</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">3</span></span></span><figcaption><b>3</b><code>U+0033</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">4</span></span></span><figcaption><b>4</b><code>U+0034</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">5</span></span></span><figcaption><b>5</b><code>U+0035</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">6</span></span></span><figcaption><b>6</b><code>U+0036</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">7</span></span></span><figcaption><b>7</b><code>U+0037</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">8</span></span></span><figcaption><b>8</b><code>U+0038</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">9</span></span></span><figcaption><b>9</b><code>U+0039</code></figcaption></figure></div>
+<h2>Punctuation</h2><div class="grid"><figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">.</span></span></span><figcaption><b>period</b><code>U+002E</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">,</span></span></span><figcaption><b>comma</b><code>U+002C</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">:</span></span></span><figcaption><b>colon</b><code>U+003A</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">;</span></span></span><figcaption><b>semicolon</b><code>U+003B</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">'</span></span></span><figcaption><b>quote</b><code>U+0027</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">&quot;</span></span></span><figcaption><b>double quote</b><code>U+0022</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">!</span></span></span><figcaption><b>exclamation</b><code>U+0021</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">?</span></span></span><figcaption><b>question</b><code>U+003F</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">-</span></span></span><figcaption><b>hyphen</b><code>U+002D</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">(</span></span></span><figcaption><b>paren left</b><code>U+0028</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">)</span></span></span><figcaption><b>paren right</b><code>U+0029</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">/</span></span></span><figcaption><b>slash</b><code>U+002F</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">\</span></span></span><figcaption><b>backslash</b><code>U+005C</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">+</span></span></span><figcaption><b>plus</b><code>U+002B</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">=</span></span></span><figcaption><b>equals</b><code>U+003D</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">_</span></span></span><figcaption><b>underscore</b><code>U+005F</code></figcaption></figure>
+<figure><span class="pair" aria-hidden="true"><span class="hell-sign"><span class="unlit" aria-hidden="true">█</span><span class="lit">·</span></span></span><figcaption><b>middle dot</b><code>U+00B7</code></figcaption></figure></div>
+
+<h2>Same slices, other font</h2>
+<p>Every letter here lights the slices of one 3×5 module, the same ones as <a href="../the-mf-el/">M4 Segment</a>, the font after the yellow signs inside Market-Frankford Line cars. That one tries to match the real signs. This one was never on a train.</p>
+
+<footer><a href="../">← Back to curbside-goodies</a><span>Free to use, <a href="https://github.com/thegakintherug/curbside-goodies/blob/main/LICENSE">CC0</a>. No credit needed. Not affiliated with SEPTA.</span></footer>
+</div>
+<script>{const $=id=>document.getElementById(id),t=$('t'),a=$('a'),u=$('u'),z=$('z'),p=$('preview'),un=p.querySelector('.unlit'),li=p.querySelector('.lit');
+let flipped=new Set();
+const draw=()=>{const s=[...(t.value||' ')];un.textContent='█'.repeat(s.length);un.style.visibility=u.checked?'':'hidden';p.style.fontSize=z.value+'px';
+li.replaceChildren(...s.map((c,i)=>{if(!/[a-z]/.test(c))return document.createTextNode(c);
+const b=document.createElement('button'),alt=()=>a.checked!==flipped.has(i),show=()=>{b.classList.toggle('hell-alt',alt());b.setAttribute('aria-pressed',alt())};
+b.type='button';b.textContent=c;b.setAttribute('aria-label','Alternate '+c);b.onclick=()=>{flipped.has(i)?flipped.delete(i):flipped.add(i);show()};show();return b}))};
+t.addEventListener('input',()=>{flipped.clear();draw()});a.addEventListener('change',()=>{flipped.clear();draw()});u.addEventListener('change',draw);z.addEventListener('input',draw);draw();}</script>
+</body></html>
