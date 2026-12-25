@@ -1,4 +1,5 @@
-// Turns the glyph table into outlines, then into a TrueType font (and WOFF). No dependencies.
+// Turns a glyph table into outlines, then into a TrueType font (and WOFF). No dependencies.
+// Uses M4 Segment's glyphs unless given another table: third-rail-to-hell/ builds its font with this too.
 const zlib = require('zlib');
 const { GLYPHS } = require('./glyphs');
 const { buildRegions, area } = require('./slices');
@@ -63,8 +64,8 @@ function shape(R) {
 const SHAPES = REGIONS.map(shape);
 
 // one glyph -> contours in font units (y up), each point [x, y, onCurve]
-function outline(ch) {
-  const on = lit(GLYPHS[ch]), out = [], h = GAP / 2 / CELL;
+function outline(ch, table = GLYPHS) {
+  const on = lit(table[ch]), out = [], h = GAP / 2 / CELL;
   for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) {
     const ids = REGIONS.map((R, i) => i).filter(i => Math.floor(REGIONS[i].c[0]) === c && Math.floor(REGIONS[i].c[1]) === r);
     const lits = ids.filter(i => on[i]);
@@ -100,12 +101,13 @@ class W {
 }
 const sum32 = buf => { let s = 0; const p = Buffer.concat([buf, Buffer.alloc((4 - buf.length % 4) % 4)]); for (let i = 0; i < p.length; i += 4) s = (s + p.readUInt32BE(i)) >>> 0; return s; };
 
-function build({ family = 'M4 Segment', version = '1.000' } = {}) {
-  // glyph order: .notdef, then the table; lowercase letters share their capital
-  const chars = Object.keys(GLYPHS);
-  const glyphs = [{ name: '.notdef', contours: notdef() }, ...chars.map(ch => ({ ch, contours: outline(ch) }))];
+// table: the glyphs. alts: second versions of some of them, { ch: def }, switched on by the ss01 and salt features.
+function build({ family = 'M4 Segment', version = '1.000', table = GLYPHS, alts = {}, altsName = 'Alternates', xHeight = CAP } = {}) {
+  // glyph order: .notdef, the table, then the alternates; lowercase letters with no glyph of their own share their capital
+  const chars = Object.keys(table), altChars = Object.keys(alts);
+  const glyphs = [{ name: '.notdef', contours: notdef() }, ...chars.map(ch => ({ ch, contours: outline(ch, table) })), ...altChars.map(ch => ({ altOf: ch, contours: outline(ch, alts) }))];
   const cmap = new Map();
-  glyphs.forEach((g, i) => { if (g.ch) { const cp = g.ch.codePointAt(0); cmap.set(cp, i); if (/[A-Z]/.test(g.ch)) cmap.set(cp + 32, i); } });
+  glyphs.forEach((g, i) => { if (g.ch) { const cp = g.ch.codePointAt(0); cmap.set(cp, i); if (/[A-Z]/.test(g.ch) && !table[g.ch.toLowerCase()]) cmap.set(cp + 32, i); } });
   cmap.set(0xA0, cmap.get(32)); // no-break space
 
   // glyf + loca
@@ -141,7 +143,7 @@ function build({ family = 'M4 Segment', version = '1.000' } = {}) {
     .i16(0).bytes([2, 11, 6, 9, 0, 0, 0, 0, 0, 0]) // family class, panose (monospaced)
     .u32(0b11).u32((1 << 5) | (1 << 13)).u32(0).u32(0) // Basic Latin, Latin-1, arrows, block elements
     .tag('CRBS').u16(0x40 | 0x80).u16(cps[0]).u16(Math.min(cps.at(-1), 0xFFFF))
-    .i16(ASC).i16(-DESC).i16(0).u16(ASC).u16(DESC).u32(1).u32(0).i16(CAP).i16(CAP).u16(0).u16(32).u16(1);
+    .i16(ASC).i16(-DESC).i16(0).u16(ASC).u16(DESC).u32(1).u32(0).i16(xHeight).i16(CAP).u16(0).u16(32).u16(1);
   tables['OS/2'] = os2.buf();
   const hmtx = new W(); for (const g of glyphs) hmtx.u16(ADV).i16(g.bbox[0]); tables.hmtx = hmtx.buf();
   tables.cmap = cmapTable(cmap, cps);
@@ -152,7 +154,9 @@ function build({ family = 'M4 Segment', version = '1.000' } = {}) {
     0: 'Released into the public domain (CC0 1.0) via curbside-goodies.', 1: family, 2: 'Regular', 3: `${version};CRBS;${ps}`,
     4: `${family} Regular`, 5: `Version ${version}`, 6: ps, 11: 'https://github.com/thegakintherug/curbside-goodies',
     13: 'CC0 1.0 Universal. No rights reserved: use, change and share it freely, no credit needed.', 14: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    ...(altChars.length ? { 256: altsName } : {}),
   });
+  if (altChars.length) tables.GSUB = gsubTable(altChars.map(ch => [chars.indexOf(ch) + 1, glyphs.findIndex(g => g.altOf === ch)]), 256);
   tables.post = new W().u32(0x00030000).u32(0).i16(-100).i16(50).u32(1).u32(0).u32(0).u32(0).u32(0).buf();
 
   const ttf = sfnt(tables);
@@ -172,6 +176,22 @@ function cmapTable(cmap, cps) {
   segs.forEach(s => sub.u16(s[1])); sub.u16(0); segs.forEach(s => sub.u16(s[0])); segs.forEach(s => sub.u16(s[2])); segs.forEach(() => sub.u16(0));
   const body = sub.buf();
   return Buffer.concat([new W().u16(0).u16(2).u16(0).u16(3).u32(20).u16(3).u16(1).u32(20).buf(), body]);
+}
+
+// One lookup that swaps each glyph for its alternate, behind two features: ss01 (a named stylistic set) and salt.
+function gsubTable(pairs, nameId) {
+  pairs.sort((a, b) => a[0] - b[0]);
+  const langSys = w => w.u16(4).u16(0).u16(0).u16(0xFFFF).u16(2).u16(0).u16(1); // both features, for every language
+  const scripts = langSys(langSys(new W().u16(2).tag('DFLT').u16(14).tag('latn').u16(28))).buf();
+  const features = new W().u16(2).tag('salt').u16(14).tag('ss01').u16(20)
+    .u16(0).u16(1).u16(0)       // salt: lookup 0
+    .u16(6).u16(1).u16(0)       // ss01: lookup 0, with a display name
+    .u16(0).u16(nameId).buf();
+  const n = pairs.length, sub = new W().u16(2).u16(6 + n * 2).u16(n);
+  pairs.forEach(p => sub.u16(p[1]));
+  sub.u16(1).u16(n); pairs.forEach(p => sub.u16(p[0])); // which glyphs it covers
+  const lookups = Buffer.concat([new W().u16(1).u16(4).u16(1).u16(0).u16(1).u16(8).buf(), sub.buf()]);
+  return Buffer.concat([new W().u32(0x00010000).u16(10).u16(10 + scripts.length).u16(10 + scripts.length + features.length).buf(), scripts, features, lookups]);
 }
 
 function nameTable(ids) {

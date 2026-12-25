@@ -1,0 +1,469 @@
+{
+  "slug": "third-rail-to-hell",
+  "name": "Third Rail to hELl",
+  "summary": "A blackletter sign font in blood red, cut from the same slices as M4 Segment: TTF, WOFF, and CSS for a lit sign panel.",
+  "intro": "A blackletter font for a sign you shouldn't board under, cut from the same slices as M4 Segment, the Market-Frankford Line sign font. Capitals, two versions of every lowercase letter, numbers and punctuation, lit in blood red.",
+  "disclaimer": "Not affiliated with SEPTA.",
+  "hero": {
+    "file": "hero.svg",
+    "width": 1600,
+    "height": 398,
+    "alt": "A dark sign reading THIRD RAIL TO HELL in blood red blackletter. It flickers until only HELL is lit, then only EL, then goes dark."
+  },
+  "zip": "third-rail-to-hell.zip",
+  "usage": "<link rel=\"stylesheet\" href=\"third-rail-to-hell.css\">\n<p class=\"third-rail-to-hell\">Abandon all hope</p>                      <!-- just the font -->\n<p class=\"third-rail-to-hell\">Abandon <span class=\"hell-alt\">all</span> hope</p>  <!-- second version of some letters -->\n\n<span class=\"hell-sign\">                                      <!-- a lit sign panel -->\n  <span class=\"unlit\" aria-hidden=\"true\">████</span>          <!-- one █ per character -->\n  <span class=\"lit\">h<span class=\"hell-hot\">EL</span>l</span>\n</span>",
+  "usageNote": "Every lowercase letter has a second version. In CSS it is `font-feature-settings: \"ss01\"`, on a whole line or a single letter; in design apps it is the stylistic set named Alternate lowercase. Apps without stylistic sets show the first version. The font is monospaced, so the `█` character (the whole module, every slice lit) lines up under any text and shows the dark slices behind it.",
+  "files": [
+    "hero.svg",
+    "hero-el.svg",
+    "third-rail-to-hell.zip",
+    "third-rail-to-hell.css",
+    "fonts/ThirdRailtoHell-Regular.ttf",
+    "fonts/ThirdRailtoHell-Regular.woff"
+  ],
+  "css": "third-rail-to-hell.css",
+  "sample": "Third Rail to hELl",
+  "groups": [
+    {
+      "name": "Capitals",
+      "characters": [
+        {
+          "char": "A",
+          "label": "A",
+          "code": "U+0041"
+        },
+        {
+          "char": "B",
+          "label": "B",
+          "code": "U+0042"
+        },
+        {
+          "char": "C",
+          "label": "C",
+          "code": "U+0043"
+        },
+        {
+          "char": "D",
+          "label": "D",
+          "code": "U+0044"
+        },
+        {
+          "char": "E",
+          "label": "E",
+          "code": "U+0045"
+        },
+        {
+          "char": "F",
+          "label": "F",
+          "code": "U+0046"
+        },
+        {
+          "char": "G",
+          "label": "G",
+          "code": "U+0047"
+        },
+        {
+          "char": "H",
+          "label": "H",
+          "code": "U+0048"
+        },
+        {
+          "char": "I",
+          "label": "I",
+          "code": "U+0049"
+        },
+        {
+          "char": "J",
+          "label": "J",
+          "code": "U+004A"
+        },
+        {
+          "char": "K",
+          "label": "K",
+          "code": "U+004B"
+        },
+        {
+          "char": "L",
+          "label": "L",
+          "code": "U+004C"
+        },
+        {
+          "char": "M",
+          "label": "M",
+          "code": "U+004D"
+        },
+        {
+          "char": "N",
+          "label": "N",
+          "code": "U+004E"
+        },
+        {
+          "char": "O",
+          "label": "O",
+          "code": "U+004F"
+        },
+        {
+          "char": "P",
+          "label": "P",
+          "code": "U+0050"
+        },
+        {
+          "char": "Q",
+          "label": "Q",
+          "code": "U+0051"
+        },
+        {
+          "char": "R",
+          "label": "R",
+          "code": "U+0052"
+        },
+        {
+          "char": "S",
+          "label": "S",
+          "code": "U+0053"
+        },
+        {
+          "char": "T",
+          "label": "T",
+          "code": "U+0054"
+        },
+        {
+          "char": "U",
+          "label": "U",
+          "code": "U+0055"
+        },
+        {
+          "char": "V",
+          "label": "V",
+          "code": "U+0056"
+        },
+        {
+          "char": "W",
+          "label": "W",
+          "code": "U+0057"
+        },
+        {
+          "char": "X",
+          "label": "X",
+          "code": "U+0058"
+        },
+        {
+          "char": "Y",
+          "label": "Y",
+          "code": "U+0059"
+        },
+        {
+          "char": "Z",
+          "label": "Z",
+          "code": "U+005A"
+        }
+      ]
+    },
+    {
+      "name": "Lowercase",
+      "characters": [
+        {
+          "char": "a",
+          "label": "a",
+          "code": "U+0061",
+          "alternate": true
+        },
+        {
+          "char": "b",
+          "label": "b",
+          "code": "U+0062",
+          "alternate": true
+        },
+        {
+          "char": "c",
+          "label": "c",
+          "code": "U+0063",
+          "alternate": true
+        },
+        {
+          "char": "d",
+          "label": "d",
+          "code": "U+0064",
+          "alternate": true
+        },
+        {
+          "char": "e",
+          "label": "e",
+          "code": "U+0065",
+          "alternate": true
+        },
+        {
+          "char": "f",
+          "label": "f",
+          "code": "U+0066",
+          "alternate": true
+        },
+        {
+          "char": "g",
+          "label": "g",
+          "code": "U+0067",
+          "alternate": true
+        },
+        {
+          "char": "h",
+          "label": "h",
+          "code": "U+0068",
+          "alternate": true
+        },
+        {
+          "char": "i",
+          "label": "i",
+          "code": "U+0069",
+          "alternate": true
+        },
+        {
+          "char": "j",
+          "label": "j",
+          "code": "U+006A",
+          "alternate": true
+        },
+        {
+          "char": "k",
+          "label": "k",
+          "code": "U+006B",
+          "alternate": true
+        },
+        {
+          "char": "l",
+          "label": "l",
+          "code": "U+006C",
+          "alternate": true
+        },
+        {
+          "char": "m",
+          "label": "m",
+          "code": "U+006D",
+          "alternate": true
+        },
+        {
+          "char": "n",
+          "label": "n",
+          "code": "U+006E",
+          "alternate": true
+        },
+        {
+          "char": "o",
+          "label": "o",
+          "code": "U+006F",
+          "alternate": true
+        },
+        {
+          "char": "p",
+          "label": "p",
+          "code": "U+0070",
+          "alternate": true
+        },
+        {
+          "char": "q",
+          "label": "q",
+          "code": "U+0071",
+          "alternate": true
+        },
+        {
+          "char": "r",
+          "label": "r",
+          "code": "U+0072",
+          "alternate": true
+        },
+        {
+          "char": "s",
+          "label": "s",
+          "code": "U+0073",
+          "alternate": true
+        },
+        {
+          "char": "t",
+          "label": "t",
+          "code": "U+0074",
+          "alternate": true
+        },
+        {
+          "char": "u",
+          "label": "u",
+          "code": "U+0075",
+          "alternate": true
+        },
+        {
+          "char": "v",
+          "label": "v",
+          "code": "U+0076",
+          "alternate": true
+        },
+        {
+          "char": "w",
+          "label": "w",
+          "code": "U+0077",
+          "alternate": true
+        },
+        {
+          "char": "x",
+          "label": "x",
+          "code": "U+0078",
+          "alternate": true
+        },
+        {
+          "char": "y",
+          "label": "y",
+          "code": "U+0079",
+          "alternate": true
+        },
+        {
+          "char": "z",
+          "label": "z",
+          "code": "U+007A",
+          "alternate": true
+        }
+      ]
+    },
+    {
+      "name": "Numbers",
+      "characters": [
+        {
+          "char": "0",
+          "label": "0",
+          "code": "U+0030"
+        },
+        {
+          "char": "1",
+          "label": "1",
+          "code": "U+0031"
+        },
+        {
+          "char": "2",
+          "label": "2",
+          "code": "U+0032"
+        },
+        {
+          "char": "3",
+          "label": "3",
+          "code": "U+0033"
+        },
+        {
+          "char": "4",
+          "label": "4",
+          "code": "U+0034"
+        },
+        {
+          "char": "5",
+          "label": "5",
+          "code": "U+0035"
+        },
+        {
+          "char": "6",
+          "label": "6",
+          "code": "U+0036"
+        },
+        {
+          "char": "7",
+          "label": "7",
+          "code": "U+0037"
+        },
+        {
+          "char": "8",
+          "label": "8",
+          "code": "U+0038"
+        },
+        {
+          "char": "9",
+          "label": "9",
+          "code": "U+0039"
+        }
+      ]
+    },
+    {
+      "name": "Punctuation",
+      "characters": [
+        {
+          "char": ".",
+          "label": "period",
+          "code": "U+002E"
+        },
+        {
+          "char": ",",
+          "label": "comma",
+          "code": "U+002C"
+        },
+        {
+          "char": ":",
+          "label": "colon",
+          "code": "U+003A"
+        },
+        {
+          "char": ";",
+          "label": "semicolon",
+          "code": "U+003B"
+        },
+        {
+          "char": "'",
+          "label": "quote",
+          "code": "U+0027"
+        },
+        {
+          "char": "\"",
+          "label": "double quote",
+          "code": "U+0022"
+        },
+        {
+          "char": "!",
+          "label": "exclamation",
+          "code": "U+0021"
+        },
+        {
+          "char": "?",
+          "label": "question",
+          "code": "U+003F"
+        },
+        {
+          "char": "-",
+          "label": "hyphen",
+          "code": "U+002D"
+        },
+        {
+          "char": "(",
+          "label": "paren left",
+          "code": "U+0028"
+        },
+        {
+          "char": ")",
+          "label": "paren right",
+          "code": "U+0029"
+        },
+        {
+          "char": "/",
+          "label": "slash",
+          "code": "U+002F"
+        },
+        {
+          "char": "\\",
+          "label": "backslash",
+          "code": "U+005C"
+        },
+        {
+          "char": "+",
+          "label": "plus",
+          "code": "U+002B"
+        },
+        {
+          "char": "=",
+          "label": "equals",
+          "code": "U+003D"
+        },
+        {
+          "char": "_",
+          "label": "underscore",
+          "code": "U+005F"
+        },
+        {
+          "char": "·",
+          "label": "middle dot",
+          "code": "U+00B7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/* Third Rail to Hell: a blackletter sign font in blood red. CC0. */
+@font-face {
+  font-family: "Third Rail to Hell";
+  src: url("fonts/ThirdRailtoHell-Regular.woff") format("woff"), url("fonts/ThirdRailtoHell-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+.third-rail-to-hell { font-family: "Third Rail to Hell", ui-monospace, monospace; }
+
+/* A lit sign: put the text in .lit, and the same number of █ in .unlit to show the dark slices behind it. */
+.hell-sign {
+  display: inline-grid; font-family: "Third Rail to Hell", ui-monospace, monospace; line-height: 1;
+  background: #070304; color: #d3101c; padding: .3em .45em .1em; border-radius: .1em; white-space: pre;
+}
+.hell-sign > * { grid-area: 1 / 1; }
+.hell-sign .unlit { color: #1a0e10; }
+
+/* On any text in the font: .hell-alt swaps lowercase for its second version, .hell-hot burns brighter. */
+.hell-alt { font-feature-settings: "ss01"; }
+.hell-hot { color: #ff1f2b; }
