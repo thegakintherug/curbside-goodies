@@ -152,7 +152,7 @@ ${Object.entries(groups).map(([g, list]) => `<h2>${g}</h2><div class="grid">${li
 
 <h2>How it's cut</h2>
 <div class="how">${sliceMap()}
-<div><p>Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z, 7 and slashes; a vertical cut down the center, top to bottom, ends the G's bar. No photo confirms the steep or center cuts yet. The outer corners are rounded.</p>
+<div><p>Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z and slashes; a vertical cut runs down the center, top to bottom. No photo confirms the steep or center cuts yet. The outer corners are rounded.</p>
 <p>A glyph is just a list of lit slices. To change the cuts or a letter, edit <code>slices.js</code> or <code>glyphs.js</code> and run <code>node build.js</code>.</p></div></div>
 
 <footer><a href="../">← Back to curbside-goodies</a><span>Free to use, <a href="https://github.com/thegakintherug/curbside-goodies/blob/main/LICENSE">CC0</a>. No credit needed. Not affiliated with SEPTA.</span></footer>
@@ -212,7 +212,7 @@ fs.writeFileSync(path.join(OUT, 'goodie.json'), JSON.stringify({
   groups: Object.entries(groups).map(([name, list]) => ({ name, characters: list.map(ch => ({ char: ch, label: label(ch), code: `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`, status: status(ch), ...(LOOK[ch] ? { note: LOOK[ch] } : {}) })) })),
   sliceMap: { file: 'slice-map.svg', width: +MAP[1], height: +MAP[2], alt: "The sign module's slices: one quadrant, mirrored four ways" },
   how: [
-    "Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z, 7 and slashes; a vertical cut down the center, top to bottom, ends the G's bar. No photo confirms the steep or center cuts yet. The outer corners are rounded.",
+    "Like a figure-8 display, the module is one quadrant (1.5 × 2.5 cells, tinted) mirrored left to right and top to bottom. Each cell is sliced by an X, which makes the slants and notches. Steeper cuts run edge to edge and shape the V, Z and slashes; a vertical cut runs down the center, top to bottom. No photo confirms the steep or center cuts yet. The outer corners are rounded.",
     'A glyph is just a list of lit slices. To change the cuts or a letter, edit `slices.js` or `glyphs.js` and run `node build.js`.',
   ],
 }, null, 2) + '\n');

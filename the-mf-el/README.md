@@ -36,7 +36,7 @@ A–Z (lowercase types the same capitals), 0–9, and `- . , : ; ' " ! ? / \ ( )
 
 ## How it's made
 
-The module works like a figure-8 display: one quadrant, 1.5 × 2.5 cells, mirrored left to right and top to bottom. That quadrant is cut by an X in each cell, steeper cuts that run edge to edge (for V, Z, 7 and the slashes; not confirmed by a photo yet), and a rounded outer corner. The line where the left and right halves meet is a cut too, top to bottom, and ends the bar of the G (also unconfirmed). A glyph is a list of which slices are lit.
+The module works like a figure-8 display: one quadrant, 1.5 × 2.5 cells, mirrored left to right and top to bottom. That quadrant is cut by an X in each cell, steeper cuts that run edge to edge (for V, Z and the slashes; not confirmed by a photo yet), and a rounded outer corner. The line where the left and right halves meet is a cut too, top to bottom (also unconfirmed). A glyph is a list of which slices are lit.
 
 - `slices.js`: the quadrant's cuts. Add a cut and every glyph can use it.
 - `glyphs.js`: each glyph as 5 rows of 3 cell codes (`F` full, `O` full with a rounded module corner, `T R B L` triangles of the X, plus bands for steep sides).

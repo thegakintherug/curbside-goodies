@@ -7,7 +7,7 @@
 //   .    nothing
 //   T R B L   triangles of the cell's X (top, right, bottom, left), in any mix: TLB is a notch on the right
 // Optional s: bands, polygons in cell units [[x, y], ...], y down; every slice whose
-// center falls inside is lit. V, Z, 7 and the slashes use bands for their steep sides.
+// center falls inside is lit. V, Z and the slashes use bands for their steep sides.
 // Lowercase letters use the capitals.
 
 const GLYPHS = {
@@ -27,7 +27,7 @@ const GLYPHS = {
   N: { m: 'F . F/F LB F/F TR F/F . F/F . F' },
   O: { m: 'O F O/F . F/F . F/F . F/O F O' },
   P: { m: 'F F O/F . F/F F TL/F . ./F . .' },
-  Q: { m: 'O F O/F . F/F . F/F RB F/O F F' },
+  Q: { m: 'O F O/F . F/F LB F/F TR F/O F F' },
   R: { m: 'F F O/F . F/F F TLB/F . F/F . F' },
   S: { m: 'O F O/F . ./TR F LB/. . F/O F O' },
   T: { m: 'F F F/. F ./. F ./. F ./. F .' },
@@ -45,24 +45,24 @@ const GLYPHS = {
   4: { m: 'F . F/F . F/F F F/. . F/. . F' },
   5: { m: 'F F F/F . ./F F LB/. . F/O F O' },
   6: { m: 'O F O/F . ./F F LB/F . F/O F O' },
-  7: { m: 'F F F/. . ./. . ./. . ./. . .', s: [[[1.5, 1], [3, 1], [2, 3], [2, 5], [1, 5], [1, 2]]] },
+  7: { m: 'F F F/. . F/. RB TL/. F ./. F .' },
   8: { m: 'O F O/F . F/TRB F TLB/F . F/O F O' },
   9: { m: 'O F O/F . F/TR F F/. . F/O F O' },
 
   ' ': { m: '. . ./. . ./. . ./. . ./. . .' },
   '-': { m: '. . ./. . ./F F F/. . ./. . .' },
   '.': { m: '. . ./. . ./. . ./. . ./. F .' },
-  ',': { m: '. . ./. . ./. . ./. F ./RB TL .' },
+  ',': { m: '. . ./. . ./. . ./. F ./. TL .' },
   ':': { m: '. . ./. F ./. . ./. F ./. . .' },
-  ';': { m: '. . ./. F ./. . ./. F ./RB TL .' },
+  ';': { m: '. . ./. F ./. . ./. F ./. TL .' },
   "'": { m: '. F ./. F ./. . ./. . ./. . .' },
   '"': { m: 'F . F/F . F/. . ./. . ./. . .' },
   '!': { m: '. F ./. F ./. F ./. . ./. F .' },
   '?': { m: 'O F O/. . F/. F TL/. . ./. F .' },
   '/': { m: '. . ./. . ./. . ./. . ./. . .', s: [[[2, 0], [3, 0], [3, 1], [1, 5], [0, 5], [0, 4]]] },
   '\\': { m: '. . ./. . ./. . ./. . ./. . .', s: [[[1, 0], [0, 0], [0, 1], [2, 5], [3, 5], [3, 4]]] },
-  '(': { m: 'O F ./F . ./F . ./F . ./O F .' },
-  ')': { m: '. F O/. . F/. . F/. . F/. F O' },
+  '(': { m: '. RB ./. F ./. F ./. F ./. TR .' },
+  ')': { m: '. LB ./. F ./. F ./. F ./. TL .' },
   '+': { m: '. . ./. F ./F F F/. F ./. . .' },
   '=': { m: '. . ./F F F/. . ./F F F/. . .' },
   '_': { m: '. . ./. . ./. . ./. . ./F F F' },
@@ -82,20 +82,20 @@ const NAMES = {
 // When a sign confirms one, move it to SEEN.
 const SEEN = 'ABDEFGHIKLMNOPRSTUX012345689-:';
 const LOOK = {
-  C: 'An O with the middle right slice out, from memory',
-  Q: 'Tail shape is a guess',
+  C: 'Closed or open side is a toss-up, needs a photo',
+  Q: 'Tail is a guess, drawn like the diagonal of the N',
   V: 'Uses the unconfirmed steep cut',
   W: 'Drawn as the M flipped',
   Y: 'Fits a blurry photo, needs a sharp one',
   Z: 'Uses the unconfirmed steep cut',
-  7: 'Uses the unconfirmed steep cut',
-  ',': 'Tail curves at the corner',
-  ';': 'Tail curves at the corner',
+  7: 'Bend is a guess, drawn like the arm of the K',
+  ',': 'Slanted tail is a guess',
+  ';': 'Slanted tail is a guess',
   '?': 'Hook shape is a guess',
   '/': 'Uses the unconfirmed steep cut',
   '\\': 'Uses the unconfirmed steep cut',
-  '(': 'Close to a C',
-  ')': 'Close to a backwards C',
+  '(': 'Slim with angled ends, so it does not read as a C',
+  ')': 'Slim with angled ends, like the left one',
 };
 const status = ch => SEEN.includes(ch) ? 'seen' : LOOK[ch] ? 'look' : 'unseen';
 
